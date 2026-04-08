@@ -1,0 +1,154 @@
+
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Camera_ V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Camera_ V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Camera_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um eine QSC Kamera zu steuern
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-TiltUp
+ Kamera Up Button wird getriggert
+
+-TiltDown
+ Kamera Down Button wird getriggert
+
+-PanLeft
+ Kamera Left Button wird getriggert
+
+-PanRight
+ Kamera Right Button wird getriggert
+
+-ZoomIn
+ Kamera ZoomIn Button wird getriggert
+
+-ZoomOut
+ Kamera ZoomOut Button wird getriggert
+
+-RecallHome
+ Kamera RecallHome Button wird getriggert, Position muss im QSC gespeichert werden
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+Digital_Input TiltUp, TiltDown, PanLeft, PanRight, _skip_, ZoomIn, ZoomOut, _skip_, RecallHome;
+
+String_Parameter _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, CoreID[100], ComponentName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "zone01-camera01";
+#END_PARAMETER_PROPERTIES
+
+QsysCamera camera;
+
+Push TiltUp
+{
+    camera.TiltUp();
+}
+Release TiltUp
+{
+    camera.StopTiltUp();
+}
+
+Push TiltDown
+{
+    camera.TiltDown();
+}
+Release TiltDown
+{
+    camera.StopTiltDown();
+}
+
+Push PanLeft
+{
+    camera.PanLeft();
+}
+Release PanLeft
+{
+    camera.StopPanLeft();
+}
+
+Push PanRight
+{
+    camera.PanRight();
+}
+Release PanRight
+{
+    camera.StopPanRight();
+}
+
+Push ZoomIn
+{
+    camera.ZoomIn();
+}
+
+Release ZoomIn
+{
+    camera.StopZoomIn();
+}
+
+Push ZoomOut
+{
+    camera.ZoomOut();
+}
+
+Release ZoomOut
+{
+    camera.StopZoomOut();
+}
+
+Push RecallHome
+{
+    camera.RecallHome();
+}
+
+Function Main()
+{
+    camera.Initialize(CoreID, ComponentName);
+}

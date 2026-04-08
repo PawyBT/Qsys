@@ -1,0 +1,121 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Room-Combiner_V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Room-Combiner_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Room-Combiner_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um den RoomCombiner zu steuern
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-WallOpen
+ Wert wird High wenn Trennwand offen ist (1 - 3 Werte möglich, jeh nach anzahl Trennwände)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-WallOpenState
+ FB ob Trennwand offen oder geschlossen ist
+
+-RoomCombined
+ FB ob Raum kombiniert ist oder nicht
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+-TotalWalls
+ Anzahl Wände
+
+-TotalRooms
+ Anzahl Räume
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+Digital_Input WallOpen[3];
+
+Digital_Output WallOpenState[3], RoomCombined[4];
+
+String_Parameter _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, CoreID[100], ComponentName[100];
+Integer_Parameter TotalWalls, TotalRooms;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "zone01-combiner01";
+#END_PARAMETER_PROPERTIES
+
+QsysRoomCombiner combiner;
+
+Push WallOpen
+{
+    integer x;
+
+    x = GetLastModifiedArrayIndex();
+    combiner.SetWall(x, 1);
+}
+
+Release WallOpen 
+{
+    integer x;
+
+    x = GetLastModifiedArrayIndex();
+    combiner.SetWall(x, 0);
+}
+
+
+callback function NewWallStateChange(integer wall, integer value)
+{
+    WallOpenState[wall] = value;
+}
+
+callback function NewRoomCombinedStateChanged(integer room, integer value)
+{
+    RoomCombined[room] = value;
+}
+
+Function Main()
+{
+    RegisterDelegate(combiner, onWallStateChange, NewWallStateChange);
+    RegisterDelegate(combiner, onRoomCombinedChange, NewRoomCombinedStateChanged);
+    combiner.Initialize(CoreID, ComponentName, TotalRooms, TotalWalls);
+}

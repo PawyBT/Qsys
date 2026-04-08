@@ -1,0 +1,100 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Nv32h-Decoder_V1-00.usp
+Erzeugt			:   11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Nv32h-Decoder_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Nv32h-Decoder_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um ein Nv32h-Decoder zu steuern
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-Source
+ Analoger Wert, welcher die Quelle auf den Decoder routet
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CurrentSource
+ FB aktuelle Quelle
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+analog_input Source;
+
+analog_output CurrentSource;
+
+string_parameter _skip_, CoreID[100], ComponentName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "zone01-decoder01";
+#END_PARAMETER_PROPERTIES
+
+QsysNv32hDecoder decoder;
+
+threadsafe change Source
+{
+    integer x;
+
+    while(x != Source)
+    {
+        x = Source;
+
+        decoder.ChangeInput(x);
+    }
+}
+
+callback function onInputChange(integer newSource)
+{
+    CurrentSource = newSource;
+}
+
+function Main()
+{
+    RegisterDelegate(decoder, newNv32hDecoderInputChange, onInputChange);
+    decoder.Initialize(CoreID, ComponentName);
+}

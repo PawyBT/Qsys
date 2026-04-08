@@ -1,0 +1,103 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Integer-Named-Control_V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Integer-Named-Control_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Boolean-Named-Control_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um Integer/Analoge Werte zu steuern
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-SetIntegerValue
+ Analoger Wert wird gesendet
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-IntegerValue
+ FB aktueller Wert
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-NamedControlName
+ Name des NamedControls
+
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+analog_input SetIntegerValue;
+
+analog_Output IntegerValue;
+
+string_parameter  _skip_, CoreID[100], NamedControlName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+  	propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+QsysNamedControl integerControl;
+
+threadsafe change SetIntegerValue
+{
+    Integer x;
+
+    if(SetIntegerValue = 0)
+    {
+        integerControl.SetInteger(0, 1);
+    }
+    else
+    {
+        while(x != SetIntegerValue)
+        {
+            x = SetIntegerValue;
+            integerControl.SetInteger(x, 1);
+        }
+    }
+}
+
+callback function NewIntegerChange(integer value, string x)
+{
+    IntegerValue = value;
+}
+
+function Main()
+{
+    RegisterDelegate(integerControl, newNamedControlChange, NewIntegerChange);
+    integerControl.Initialize(CoreID, NamedControlName, 1);
+}

@@ -1,0 +1,151 @@
+[
+Version=1
+]
+[
+ObjTp=FSgntr
+Sgntr=UserMacro
+RelVrs=4.25.04
+IntStrVrs=2
+MinSMWVrs=4.14.0
+MinTIOVrs=0
+SavedBy=SMW4.1600.03
+]
+[
+ObjTp=Hd
+S0Nd=1
+S1Nd=2
+SLNd=3
+PrNm=BT_Q-SYS_Volume_Control_V1-01.umc
+CmVr=3.03
+DbVr=221.05.001.00
+DvcDbVr=200.305.001.00
+PgmNm=pawy
+DlrNm=B+T Bild+Ton AG
+CltNm=BT_Q-SYS_Volume-Control_V1-01
+Incl=1766,2574,2651,2817,2886,2938,2947,3181,3197,3233,3710,3735,3736,3816,3888,4176,4308,4476,4591,4769,5360,5388,5420,5455,5497,5699,5813,5919,6150,6161,6089,6101,6114,6136,6343,6356,6357,6423,8939,8943,
+McNm=BT_QSC_Gain_V0-01
+SmVr=1196
+DvVr=1196
+TpN1=1
+TpN2=2
+TpN3=3
+TpN4=4
+TpN5=5
+APg=1
+FltTmp=1
+FpCS=0
+EnType=0
+ZeroOnIoOk=0
+SGMethod=1
+Cmn1=BT_Q-SYS_Volume_Control_V1-00\\Programmierer: pawy / stwu\\\\Verisonsdokumentatio
+Cmn2=n:\\\\V1-01 / 31.10.2023\\-Parameter RampTime hinzugefügt\\\\\\V1-
+Cmn3=00 / 11.01.2022\\-initial release\\\\\\Beschreibung:\\Dieses Makro||1
+Cmn4=kann verwendet werden, um ein Gain zu steuern\\\\---------------
+Cmn5=----------------------------------------------------------------
+Cmn6=----------------------------------------------------------------
+Cmn7=----------------------------------------------------------------
+Cmn8=----\\INPUTS:\\-------------------------------------------------
+Cmn9=----------------------------------------------------------------
+Cmn10=----------------------------------------------------------------
+Cmn11=----------------------------------\\-Mute-on\\ Diskreter mute On||1
+Cmn12=Wert, Mute Button wird aktiv\\\\-Mute-off\\ Diskreter mute Off Wert,||1
+Cmn13=Mute Button wird inaktiv\\\\-Mute-on-off-toggle\\ Mute On oder Mute||1
+Cmn14=off wird aktiv, je nach Wert 1 = On 0 = Off\\\\-Vol-up\\ Volume||1
+Cmn15=Up wird getriggert\\\\-Vol-dn\\ Volume Down wird getriggert\\\\-
+Cmn16=----------------------------------------------------------------
+Cmn17=----------------------------------------------------------------
+Cmn18=----------------------------------------------------------------
+Cmn19=------------------\\OUTPUTS:\\----------------------------------
+Cmn20=----------------------------------------------------------------
+Cmn21=----------------------------------------------------------------
+Cmn22=-------------------------------------------------\\-FB-Mute-on\\
+Cmn23=||1FB ob Mute On aktiv ist\\\\-FB-Mute-off\\ FB ob Mute Off aktiv||1
+Cmn24=ist\\\\-FB-Vol\\ FB aktueller Volume Wert\\\\-------------------
+Cmn25=----------------------------------------------------------------
+Cmn26=----------------------------------------------------------------
+Cmn27=----------------------------------------------------------------
+Cmn28=\\PARAMETER:\\--------------------------------------------------
+Cmn29=----------------------------------------------------------------
+Cmn30=----------------------------------------------------------------
+Cmn31=---------------------------------\\\\-ComponentName\\ Name des Components||1
+Cmn32=im QSC welcher angesteuert wird\\\\-CoreID\\ Name welcher im Core||1
+Cmn33=Makro hinterlegt wurde\\\\-RampTime\\ Hier kann die RampTime eingestellt||1
+Cmn34=werden (default 5s)
+]
+[
+ObjTp=Bk
+Nm1=\
+Sx1=0
+Sy1=0
+Mx1=1
+]
+[
+ObjTp=Bw
+H=1
+Lx=20
+Ly=20
+Rx=280
+Ry=220
+Xm=-1
+Ym=-1
+SH=6
+Z=100
+Ht=1
+Hi=5
+]
+[
+ObjTp=Symbol
+Name=BT_Q-SYS_Volume_Control_V1-01
+Code=1
+SmplCName=BT_Q-SYS_Volume_Control_V1-01.umc
+Smpl-C=3
+CompilerTimePrecision=Single_Or_Double_Precision
+Exclusions=1,19,20,21,88,89,167,168,179,213,214,215,216,217,225,226,248,249,266,267,310,362,378,380,405,407,408,409,478,522,537,554,586,590,611,624,718,756,767,830,841,842,854,883,955,1032,1062,1079,1128,1129,1134,1140,1157,1158,1195,1199,1220,1221,1222,1223,1299,1348,1349,1439,1472,1473,1499,1746,1803,1975,2229,2354,2514,2523,2532,2706,2707,3235,3236,3427,3454,3567,3568,3601,3602,3708,3902,3903,3912,3918,3925,3926,4206,4207,302,305,
+Hint=BT_Q-SYS_Volume-Control_V1-01
+SMWRev=4.14.0
+TIORev=0
+S+=1
+HelpID=1055
+APg=1
+StdCmd=0
+FltTmp=1
+FpCS=0
+NumFixedInputs=5
+NumFixedOutputs=3
+NumFixedParams=3
+MinVariableInputs=0
+MinVariableInputsList2=0
+MinVariableInputsList3=0
+MinVariableOutputs=0
+MinVariableOutputsList2=0
+MinVariableOutputsList3=0
+MinVariableParams=0
+SymbolTree=46
+UserSymTreeName=Q-SYS
+OutputSigType1=Digital
+OutputSigType2=Digital
+OutputSigType3=Analog
+ParamSigType1=String
+ParamSigType2=String
+ParamSigType3=Time
+InputCue1=Mute-on
+InputCue2=Mute-off
+InputCue3=Mute-on-off-tog
+InputCue4=Vol-up
+InputCue5=Vol-dn
+OutputCue1=FB-Mute-on
+OutputCue2=FB-Mute-off
+OutputCue3=FB-Vol
+ParamCue1=ComponentName
+ParamCue2=CoreID
+ParamCue3=RampTime
+MPp=3
+Pp1=1
+Pp2=2
+Pp3=3
+FileName=BT_Q-SYS_Volume_Control_V1-01.umc
+EncodingType=0
+ZeroOnIoOk=0
+]
+FeSchVr=001
+¶¬ÊäæÒŞÜzbº¶ÄÔ¨àzŒ¦ÎÜèä¦ÎÜèäzªæÊäšÂÆäŞ¤ÊØ¬äæzh\dj\`h’Üè¦èä¬äæzdšÒÜ¦š®¬äæzh\bh\`šÒÜ¨’¬äæz`¦ÂìÊÈ„òz¦š®h\bl<d:`>\`fº¶ÄÔ¨àzÈ¦`œÈzb¦bœÈzd¦˜œÈzf äœÚz„¨¾¢Z¦²¦¾¬ŞØêÚÊ¾†ŞÜèäŞØ¾¬bZ`b\êÚÆ†Ú¬äzf\`fˆÄ¬äz<d:d>b\`j\<d:`>b\<d:`>ˆìÆˆÄ¬äzd<d:`>\f`j\<d:`>b\<d:`> ÎÚœÚzàÂîòˆØäœÚz„V¨@„ÒØÈV¨ŞÜ@‚†ØèœÚz„¨¾¢Z¦²¦¾¬ŞØêÚÊZ†ŞÜèäŞØ¾¬bZ`b’ÜÆØzbn<d:l>XdjnhXdljbXdpbnXd<d:p>lXdrfpXdrhnXfbpbXfbrnXfd<d:f>Xfnb`XfnfjXfnflXfpblXf<f:p>XhbnlXhf`pX<d:h>nlXhjrbXhnlrXjfl`Xjf<d:p>Xjhd`Xjh<d:j>XjhrnXjl<d:r>XjpbfXjrbrXlbj`XlblbXl`prXlb`bXl<d:b>hXlbflXlfhfXlfjlXlfjnXlhdfXprfrXprhfXšÆœÚz„¨¾¢¦†¾ÂÒÜ¾¬`Z`b¦Ú¬äz<d:b>rlˆì¬äz<d:b>rl¨àœbzb¨àœdzd¨àœfzf¨àœhzh¨àœjzj‚ ÎzbŒØè¨ÚàzbŒà†¦z`ŠÜ¨òàÊz`´ÊäŞÜ’ŞÖz`¦šÊèĞŞÈzb†ÚÜbz„¨¾¢Z¦²¦¾¬ŞØêÚÊ¾†ŞÜèäŞØ¾¬bZ<d:`><d:¸> äŞÎäÂ<d:Ú>ÒÊäÊät@àÂîò@^@æèîê<h:¸>¬ÊäÒæŞÜæÈŞÖêÚÊÜèÂèÒŞ†ÚÜdzÜt<h:¸>¬bZ`b@^@fb\b`\d`df<d:¸>Z ÂäÂÚÊèÊä@¤ÂÚà¨ÒÚÊ@ĞÒÜôêÎÊÍøÎè<l:¸>¬bZ†ÚÜfz<d:`>@^@<d:b>\`b\d`<d:d><d:¸>ZÒÜÒèÒÂØ@äÊØÊÂæÊ<l:¸>„ÊæÆĞäÊÒÄêÜÎt<d:¸>ˆÒÊæÊæ@šÂÖäŞ<d:T  TÄèl`f`TŠ  Tø>b†ÚÜhzÖÂ<d:Ü>@ìÊäîÊÜÈÊè@îÊäÈÊÜX@êÚ@ÊÒÜ@ÂÒÜ@ôê@æèÊêÊäÜ<h:¸><bj:Z>†ÚÜjz<lh:Z>†ÚÜlz<lh:Z>†ÚÜnz<lh:Z>†ÚÜpz<h:Z><d:¸>’œ ª¨¦t<d:¸><hr:Z>†ÚÜrz<lh:Z>†ÚÜb`z<lh:Z>†ÚÜ<d:b>z<fh:Z><d:¸>ZšêèÊZŞÜ<d:¸>@ˆÒæÖäÊèÊä@ÚêèÊ@Ü<d:ø>b†ÚÜbdz®ÊäèX@šêèÊ@„ê<d:è>ŞÜ@îÒäÈ@ÂÖèÒì<h:¸>ZšêèÊZŞ<d:Ì><d:¸>@ˆÒæÖäÊèÊä@ÚêèÊ@<d:Ì>@®ÊäèX<d:ø>b†ÚÜbfzšêèÊ@„ê<d:è>ŞÜ@îÒäÈ@ÒÜÂÖèÒì<h:¸>ZšêèÊZŞÜZŞ<d:Ì>ZèŞ<d:Î>ØÊ<d:¸>@šêèÊ@Ü@ŞÈÊä@šêèÊ<d:ø>b†ÚÜbhzŞ<d:Ì>@îÒäÈ@ÂÖèÒìX@ÔÊ@ÜÂÆĞ@®Êäè@b@z@Ü@`@z@<d:Ì><h:¸>Z¬ŞØZêà<d:¸>@¬ŞØêÚÊ<d:ø>b†ÚÜbjzªà@îÒäÈ@ÎÊèäÒ<d:Î>Êäè<h:¸>Z¬ŞØZÈÜ<d:¸>@¬ŞØêÚÊ@ˆŞîÜ@îÒäÈ@ÎÊèäÒ<d:Î>Êäè<h:¸>Z†ÚÜblz<lh:Z>†ÚÜbnz<lh:Z>†ÚÜbpz<lh:Z>†ÚÜbrz<bp:Z><d:¸>ª¨ ª¨¦t<d:¸><fh:Z>†ÚÜd`z<lh:Z>†ÚÜdbz<lh:Z>†ÚÜ<d:d>z<hr:Z><d:¸>ZŒ„ZšêèÊZŞÜ<d:¸>†ÚÜdfz<d:ø>bŒ„@ŞÄ@šêèÊ@Ü@ÂÖèÒì@Òæè<h:¸>ZŒ„ZšêèÊZŞ<d:Ì><d:¸>@Œ„@ŞÄ@šêèÊ@<d:Ì>@ÂÖèÒì<d:ø>b†ÚÜdhzÒæè<h:¸>ZŒ„Z¬ŞØ<d:¸>@Œ„@ÂÖèêÊ<d:Ø>Êä@¬ŞØêÚÊ@®Êäè<h:¸><br:Z>†ÚÜdjz<lh:Z>†ÚÜdlz<lh:Z>†ÚÜdnz<lh:Z>†ÚÜdpz<d:¸> ‚¤‚šŠ¨Š¤t<d:¸><j`:Z>†ÚÜdrz<lh:Z>†ÚÜf`z<lh:Z>†ÚÜfbz<ff:Z><h:¸>Z†ŞÚàŞÜÊÜèœÂÚÊ<d:¸>@œÂÚÊ@ÈÊæ@†ŞÚàŞÜÊÜèæ<d:ø>b†ÚÜfdzÒÚ@¢¦†@îÊØÆĞÊä@ÂÜÎÊæèÊêÊäè@îÒäÈ<h:¸>Z†ŞäÊ’ˆ<d:¸>@œÂÚÊ@îÊØÆĞÊä@ÒÚ@†ŞäÊ<d:ø>b†ÚÜ<d:f>zšÂÖäŞ@ĞÒÜèÊäØÊÎè@îêäÈÊ<h:¸>Z¤ÂÚà¨ÒÚÊ<d:¸>@ÒÊä@ÖÂ<d:Ü>@ÈÒÊ@¤ÂÚà¨ÒÚÊ@ÊÒÜÎÊæèÊ<d:Ø>è<d:ø>b†ÚÜfhzîÊäÈÊÜ@PÈÊÌÂêØè@jæRº¶ÄÔ¨àz„ÖœÚbz¸¦ğbz`¦òbz`šğbzbº¶ÄÔ¨àz„îzb˜ğzd`˜òzd`¤ğzdp`¤òz<d:d>`°ÚzZb²ÚzZb¦zl´zb<d:`>èzbÒzjº¶ÄÔ¨àz¦òÚÄŞØœÂÚÊz„¨¾¢Z¦²¦¾¬ŞØêÚÊ¾†ŞÜèäŞØ¾¬bZ`b†ŞÈÊzb¦ÚàØ†œÂÚÊz„¨¾¢Z¦²¦¾¬ŞØêÚÊ¾†ŞÜèäŞØ¾¬bZ`b\êÚÆ¦ÚàØZ†zf†ŞÚàÒØÊä¨ÒÚÊ äÊÆÒæÒŞÜz¦ÒÜÎØÊ¾ä¾ˆŞêÄØÊ¾ äÊÆÒæÒŞÜŠğÆØêæÒŞÜæzbXbrXd`XdbX<d:p>XprXblnXblpXbnrXdbfXdbhXdbjXdblXdbnX<d:d>jX<d:d>lXdhpXdhrXd<d:l>XdlnXfb`XfldXfnpXfp`Xh`jXh`nXh`pXh`rXhnpXj<d:d>XjfnX<d:j>hXjplXjr`Xl<d:b>XldhXnbpXnjlXnlnXpf`XphbXphdXpjhX<d:p>fXr<d:j>Xb`fdXb`ldXb`nrX<d:b>dpX<d:b>drX<d:b>fhX<d:b>h`X<d:b>jnX<d:b>jpX<d:b>rjX<d:b><d:r>Xb<d:d>`Xb<d:d>bXb<f:d>Xb<d:d>fXbd<d:r>XbfhpXbfhrXbhfrXbhndXbhnfXbh<d:r>XbnhlXbp`fXbrnjX<f:d>rXdfjhXdjbhXdjdfXdjfdXdn`lXdn`nXfdfjXfdflXfhdnXfhjhXfjlnXfjlpXfl`bXfl`dXfn`pXfr`dXfr`fXfrbdXfrbpXfrdjXfrdlXhd`lXhd`nXf`dXf`jXÒÜèz„¨¾¢Z¦²¦¾¬ŞØêÚÊZ†ŞÜèäŞØ¾¬bZ`b¦š®¤Êìzh\bh\`¨’¤Êìz`¦VzbÊØà’ˆzb`<d:j>‚ Îzb¦èÈ†ÚÈz`ŒØè¨ÚàzbŒà†¦z`œêÚŒÒğÊÈ’ÜàêèæzjœêÚŒÒğÊÈêèàêèæzfœêÚŒÒğÊÈ ÂäÂÚæzfšÒÜ¬ÂäÒÂÄØÊ’Üàêèæz`šÒÜ¬ÂäÒÂÄØÊ’Üàêèæ˜Òæèdz`šÒÜ¬ÂäÒÂÄØÊ’Üàêèæ˜Òæèfz`šÒÜ¬ÂäÒÂÄØÊêèàêèæz`šÒÜ¬ÂäÒÂÄØÊêèàêèæ˜Òæèdz`šÒÜ¬ÂäÒÂÄØÊêèàêèæ˜Òæèfz`šÒÜ¬ÂäÒÂÄØÊ ÂäÂÚæz`¦òÚÄŞØ¨ä<d:Ê>zhlªæÊä¦òÚ¨ä<d:Ê>œÂÚÊz¢Z¦²¦êèàêè¦ÒÎ¨òàÊbzˆÒÎÒèÂØêèàêè¦ÒÎ¨òàÊdzˆÒÎÒèÂØêèàêè¦ÒÎ¨òàÊfz‚ÜÂØŞÎ ÂäÂÚ¦ÒÎ¨òàÊbz¦èäÒÜÎ ÂäÂÚ¦ÒÎ¨òàÊdz¦èäÒÜÎ ÂäÂÚ¦ÒÎ¨òàÊfz¨ÒÚÊ’Üàêè†êÊbzšêèÊZŞÜ’Üàêè†êÊdzšêèÊZŞ<d:Ì>’Üàêè†êÊfzšêèÊZŞÜZŞ<d:Ì>ZèŞÎ’Üàêè†êÊhz¬ŞØZêà’Üàêè†êÊjz¬ŞØZÈÜêèàêè†êÊbzŒ„ZšêèÊZŞÜêèàêè†êÊdzŒ„ZšêèÊZŞ<d:Ì>êèàêè†êÊfzŒ„Z¬ŞØ ÂäÂÚ†êÊbz†ŞÚàŞÜÊÜèœÂÚÊ ÂäÂÚ†êÊdz†ŞäÊ’ˆ ÂäÂÚ†êÊfz¤ÂÚà¨ÒÚÊš àzf àbzb àdzd àfzfŒÒØÊœÂÚÊz„¨¾¢Z¦²¦¾¬ŞØêÚÊ¾†ŞÜèäŞØ¾¬bZ`b\êÚÆŠÜÆŞÈÒÜÎ¨òàÊz`´ÊäŞÜ’ŞÖz`º¶ÄÔ¨àz¦Úzb¦Ú†zbjnœÚz†ÊÜèäÂØ@†ŞÜèäŞØ@šŞÈêØÊæÄÔ¬Êäzb†ŒzdÜb’zbÜbzbÚ’zbÚzbèzbÚ zb bzº¶ÄÔ¨àz¦Úzd¦Ú†zbjnœÚzœÊèîŞäÖ@šŞÈêØÊæÄÔ¬Êäzb†ŒzdÜb’zbÜbzbÚ’zbÚzbèzbÚ zb bzº¶ÄÔ¨àz¦Úzf¦Ú†zbjnœÚzŠèĞÊäÜÊèÄÔ¬Êäzb†ŒzdÜb’zbÜbzbÚ’zbÚzbèzbÚ zb bzº¶ÄÔ¨àz¦Úzh¦Ú†zbjlœÚz˜ŞÎÒÆÄÔ¬Êäzb†ŒzdÚ†zf†bzn†dzpf†fzpº¶ÄÔ¨àz¦Úzj¦Ú†zbjnœÚzˆÊÌÒÜÊ‚äÎêÚÊÜèæÄÔ¬Êäzb†ŒzdÜb’zbÜbzbÚ†zb†bzlÚ’zbÚzbèzbÚ zb bzº¶ÄÔ¨àz¦Úzl¦Ú†z<d:j>œÚz‚äÎêÚÊÜè@ˆÊÌÒÜÒèÒŞÜÄÔ¬Êäzb äzj†ŒzdÜb’zjÜbzfÚ’zj’bzhl’dzjh’fz<d:j>’hz<d:h>’jzhjÚzfèzfbzlbdzldfzljÚ zf bz†ŞÚàŞÜÊÜèœÂÚÊ dz†ŞäÊ’ˆ fz¤ÂÚà¨ÒÚÊš àzf àbzb àdzd àfzfº¶ÄÔ¨àz¦Úzn¦Ú†zd`œÚz„ê<d:Ì>ÊäÄÔ¬Êäzb äzh†ŒzdÜb’zlÜbzj†ÚÜbz’œ<d:¸>Ú’zl’bzd’dzhl’fzjh’hz<d:j>’jz<d:h>’lzhjÚzjèzjbz<d:n>dznpfznrhzp`jzpbº¶ÄÔ¨àz¦Úzp¦Ú†zd`œÚz„ê<d:Ì>ÊäÄÔ¬Êäzb äzh†ŒzdÜb’zfÜbzd†ÚÜbzª¨<d:¸>Ú’zf’bzd’dz<d:p>’fzprÚzdèzdbzlbdzldº¶ÄÔ¨àz¦Úzr¦Ú†zb`fœÚz„¨¾¢Z¦²¦¾¬ŞØêÚÊ¾†ŞÜèäŞØ¾¬bZ<d:`>\êæàÄÔ¬Êäzb äzpf†ŒzdÜb’zjÜd’zbÜbzdÚ’zl’bz<d:n>’dzlr’fznr’hzbfp’jzbfp’lzbh`Úzlèzlbz<d:p>dzprlzb<d:h>Ú z<d:b> bz dz fz hz jz lz nz pzF†ŞäÊ’ˆ rzF†ŞÚàŞÜÊÜèœÂÚÊ b`zl<d:j>fÈ <d:b>zbæº¶ÄÔ¨àz¦Úzfn¦Ú†zfœÚz¤ÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzb†ÚÜbzÚêèÊZŞ<d:Ì><d:¸>Ú’zd’bznp’dz<d:h>Úzbèzbbzlrº¶ÄÔ¨àz¦Úzpf¦Ú†zbjlœÚz¦ª„¦²¦¨ŠšÄÔ¬Êäzb äzh†Œzd†ÚÜbz<f:T>˜’–<d:¸>Ú†zbd†bzpj†dzph†fzpl†hzpn†jzrh†lzr`†nzrf†pzrb†rz<d:p>†b`zpr†<d:b>zfn†bdzrº¶ÄÔ¨àz¦Úzph¦Ú†zhlœÚz‚ÜÂØŞÎ@„ê<d:Ì>ÊäÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzb†ÚÜbzŞäZæòÜÆZìŞØ<d:¸>Ú’zd’bzbfn’dzljÚzbèzbbzbh`º¶ÄÔ¨àz¦Úzpj¦Ú†zfœÚz¤ÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzb†ÚÜbzŞäZæòÜÆZìŞØ<d:¸>Ú’zd’bzp`’dzpbÚzbèzbbzbfnº¶ÄÔ¨àz¦Úzpl¦Ú†zhbpœÚzšêØèÒàØÊ@œ¨ÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzd†ÚÜbz¬ŞØ@êàZÈÜ<d:¸>Ú’zd’bzp`’dzpbÚzdèzdbzbhbdzbhdº¶ÄÔ¨àz¦Úzpn¦Ú†zbœÚz‚œˆÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzb†ÚÜbzÂÜÈZÊÜÂÄØÊZäÊÂØZÌÄ<d:¸>Ú’zd’bzbhj’dzbhnÚzbèzbbzbhfº¶ÄÔ¨àz¦Úz<d:p>¦Ú†zhlœÚz‚ÜÂØŞÎ@„ê<d:Ì>ÊäÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzb†ÚÜbzÂÜÈZÊÜÂÄØÊZäÊÂØZÌÄ<d:¸>Ú’zd’bzbhf’dzb<d:h>Úzbèzbbzljº¶ÄÔ¨àz¦Úzpr¦Ú†zjh`œÚz‚ÜÂØŞÎ@¤ÂÚà@P„ŞêÜÈæ@˜ÒÚÒèÊÈRÄÔ¬Êäzb äzpf†ŒzdÜb’zfÜbzb†ÚÜbzÄŞØ@êà@ÈÜ<d:¸>Ú’zf’bzp`’dzpbÚzbèzbbzljÚ zh bzF¤ÂÚà¨ÒÚÊ dz`J fzb<d:`>J hz`Èº¶ÄÔ¨àz¦Úzr`¦Ú†zb<d:j>œÚzàäÊ<d:æ>@ÂÜÈ@ĞŞØÈ@ìb\d\ÆÚÆÄÔ¬Êäzb äzpf†ŒzdÜb’zbÜbzd†ÚÜbzàĞZĞÊØÈZìŞØZÈÜT<d:¸>Ú’zb’bzbhdÚzdèzdbzbhldzbfpÚ zd bz`\jæ dz`\bæº¶ÄÔ¨àz¦Úzrb¦Ú†zbdœÚz¦Êè^¤ÊæÊè@˜ÂèÆĞÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzd†ÚÜbzæäZìŞØZÈÜT<d:¸>Ú’zd’bzpb’dzbhlÚzdèzdbzbfpdzbhnº¶ÄÔ¨àz¦Úzrf¦Ú†zbdœÚz¦Êè^¤ÊæÊè@˜ÂèÆĞÄÔ¬Êäzb äzpf†ŒzdÜb’zdÜbzd†ÚÜbzæäZìŞØZêàT<d:¸>Ú’zd’bzp`’dzpdÚzdèzdbzbfpdzbhjº¶ÄÔ¨àz¦Úzrh¦Ú†zb<d:j>œÚzàäÊ<d:æ>@ÂÜÈ@ĞŞØÈ@ìb\d\ÆÚÆÄÔ¬Êäzb äzpf†ŒzdÜb’zbÜbzd†ÚÜbzàĞZĞÊØÈZìŞØZêàT<d:¸>Ú’zb’bzbhbÚzdèzdbzpddzbfpÚ zd bz`\jæ dz`\bæº¶ÄÔ¨àz¦Îz<d:h>œÚz¬ŞØZêàº¶ÄÔ¨àz¦ÎzhjœÚz¬ŞØZÈÜº¶ÄÔ¨àz¦ÎzhlœÚzšêèÊZŞÜº¶ÄÔ¨àz¦ÎzjhœÚzšêèÊZŞ<d:Ì>º¶ÄÔ¨àz¦Îz<d:j>œÚzšêèÊZŞÜZŞ<d:Ì>ZèŞÎº¶ÄÔ¨àz¦ÎzlbœÚzŒ„ZšêèÊZŞÜº¶ÄÔ¨àz¦ÎzldœÚzŒ„ZšêèÊZŞ<d:Ì>º¶ÄÔ¨àz¦ÎzljœÚzŒ„Z¬ŞØ¦Î¨àzdº¶ÄÔ¨àz¦ÎzlrœÚzŞäZÚêèÊZŞ<d:Ì>º¶ÄÔ¨àz¦Îz<d:n>œÚzÄêZšêèÊZŞÜº¶ÄÔ¨àz¦ÎznpœÚzÄêZšêèÊZŞ<d:Ì>º¶ÄÔ¨àz¦ÎznrœÚzÄêZšêèÊZŞÜZŞ<d:Ì>ZèŞÎº¶ÄÔ¨àz¦Îzp`œÚzÄêZ¬ŞØZêàº¶ÄÔ¨àz¦ÎzpbœÚzÄêZ¬ŞØZÈÜº¶ÄÔ¨àz¦ÎzpdœÚzàĞZĞÊØÈZìŞØZêàTº¶ÄÔ¨àz¦Îz<d:p>œÚzÚÂZÌÄZÚêèÊZŞÜº¶ÄÔ¨àz¦ÎzprœÚzÚÂZÌÄZÚêèÊZŞ<d:Ì>º¶ÄÔ¨àz¦ÎzbfnœÚzŞäZæòÜÆZìŞØº¶ÄÔ¨àz¦ÎzbfpœÚz<d:^><d:¾>ÈÒÎÒèÂØ¾äÊæÊäìÊÈ<d:¾>º¶ÄÔ¨àz¦Îzbh`œÚzìŞØêÚÊ¦Î¨àzdº¶ÄÔ¨àz¦ÎzbhbœÚzÄêZ¬ŞØZêàTº¶ÄÔ¨àz¦ÎzbhdœÚzÄêZ¬ŞØZÈÜTº¶ÄÔ¨àz¦ÎzbhfœÚzÂÜÈZÊÜÂÄØÊZäÊÂØZÌÄº¶ÄÔ¨àz¦Îzb<d:h>œÚzàäÊZŒ„Z¬ŞØ¦Î¨àzdº¶ÄÔ¨àz¦ÎzbhjœÚzæäZìŞØZêàTº¶ÄÔ¨àz¦ÎzbhlœÚzàĞZĞÊØÈZìŞØZÈÜTº¶ÄÔ¨àz¦ÎzbhnœÚzæäZìŞØZÈÜTº¶ÄÔ¨àzˆàzb¨àzbˆz¨¤ªŠˆ¬zôŞÜÊ`bZìŞØœŞ¦zŒ‚˜¦ŠŠÜÆŒÚèz`ˆ¬˜Œzb¦ÎÜz`º¶ÄÔ¨àzˆàzd¨àzbˆz¨¤ªŠˆ¬zÂìZÈæà`bœŞ¦zŒ‚˜¦ŠŠÜÆŒÚèz`ˆ¬˜Œzb¦ÎÜz`º¶ÄÔ¨àzˆàzf¨àzbˆz¨¤ªŠˆ¬zjæœŒzblˆœŒzblŠÜÆŒÚèz`ˆ¬˜Œzb¦ÎÜz`º
