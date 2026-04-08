@@ -47,9 +47,11 @@ Fuer die BT-Module ist `BT_Modules` jetzt der fuehrende Ort fuer `BT_QSC_V3.dll`
 
 Die BT-`usp` referenzieren die Library direkt aus dem Modulordner. `BT_Modules\SPlsWork` ist damit kein gepflegter Quellort mehr fuer die BT-Library.
 
-Die BT-Module referenzieren ueber `clz1=BT_QSC_V3` weiterhin die Datei `BT_QSC_V3.clz`. In dieser CLZ steckt nochmals die eingebettete Haupt-Assembly `BT_QSC_V3.dll`. Wenn diese eingebettete DLL veraltet ist, koennen trotz aktueller `BT_QSC_V3.h` und `BT_QSC_V3.dll` Member im Compile fehlen.
+Die BT-Module referenzieren ueber `clz1=BT_QSC_V3` weiterhin die Datei `BT_QSC_V3.clz`. Fuer die BT-Linie gilt jetzt bewusst: Es gibt keinen stillen Rueckfall mehr auf `QscQsys.clz`.
 
-Seit dem Fix wird fuer `BT_QSC_V3` ausserdem auch eine frische XML-Dokumentation erzeugt und in die CLZ geschrieben. Damit bleiben DLL und XML in der BT-CLZ konsistent.
+Wenn `BT_QSC_V3.clz` fehlt oder intern weiter `QscQsys.dll` statt `BT_QSC_V3.dll` enthaelt, bricht der BT-Build jetzt mit einer klaren Fehlermeldung ab. Damit wird eine scheinbar erfolgreiche, technisch aber weiterhin QSC-basierte BT-Library vermieden.
+
+Fuer `BT_QSC_V3` wird ausserdem eine frische XML-Dokumentation mit dem BT-Assemblynamen erzeugt und in die BT-Artefakte geschrieben.
 
 Deshalb gilt fuer Aenderungen an der BT-Library:
 
@@ -61,8 +63,10 @@ Dieser Build macht jetzt vier Dinge:
 
 1. erzeugt `BT_QSC_V3.dll`,
 2. synchronisiert DLL und XML nach `BT_Modules`,
-3. aktualisiert die eingebettete Haupt-DLL in `BT_Modules\BT_QSC_V3.clz`.
+3. aktualisiert die eingebettete Haupt-DLL in `BT_Modules\BT_QSC_V3.clz`, aber nur wenn diese CLZ bereits BT-nativ ist.
 4. erzeugt eine frische XML-Dokumentation aus der aktuellen Assembly und schreibt sie in `BT_QSC_V3.clz` und `BT_QSC_V3_Output`.
+
+Wichtig: `build.ps1 -AssemblyName BT_QSC_V3` erzeugt keine BT-CLZ mehr aus `QscQsys.clz`. Ebenso kopiert `generate_bt_usp.ps1` keine QSC-CLZ mehr nach `BT_Modules`.
 
 Praktische Regel:
 

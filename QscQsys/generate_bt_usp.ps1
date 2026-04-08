@@ -354,9 +354,10 @@ if (Test-Path $outputSPlsWorkDir) {
     Write-Host "Removed legacy QscQsys artifacts from BT_Modules\\SPlsWork"
 }
 
-$moduleClzPath = Join-Path $moduleDir "$baseLibraryName.clz"
 $outputClzPath = Join-Path $outputDir "$btLibraryName.clz"
-if (Test-Path $moduleClzPath) {
-    Copy-Item $moduleClzPath -Destination $outputClzPath -Force
-    Write-Host "Copied $btLibraryName.clz"
+if (Test-Path $outputClzPath) {
+    Write-Host "Preserved existing $btLibraryName.clz"
+}
+else {
+    Write-Warning "$btLibraryName.clz fehlt. Der Generator erzeugt keine BT-CLZ mehr automatisch aus QscQsys.clz."
 }

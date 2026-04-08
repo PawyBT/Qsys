@@ -270,7 +270,7 @@ function Get-AssemblyXmlSource {
 
     if ($AssemblyName -eq "BT_QSC_V3") {
         $generatedXmlPath = Join-Path ([System.IO.Path]::GetTempPath()) ("$AssemblyName-" + [guid]::NewGuid().ToString("N") + ".xml")
-        New-AssemblyXmlDoc -AssemblyPath $OutputDllPath -XmlPath $generatedXmlPath -AssemblyDisplayName "QscQsys"
+        New-AssemblyXmlDoc -AssemblyPath $OutputDllPath -XmlPath $generatedXmlPath -AssemblyDisplayName $AssemblyName
         return $generatedXmlPath
     }
 
@@ -442,9 +442,7 @@ function Ensure-BtQscV3Clz {
 
     $seedCandidates = @(
         (Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3.clz.bak"),
-        (Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3_Output\BT_QSC_V3.clz"),
-        (Join-Path $ScriptRoot "SIMPL\QscQsys.clz"),
-        (Join-Path $ScriptRoot "Module\QscQsys.clz")
+        (Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3_Output\BT_QSC_V3.clz")
     ) | Select-Object -Unique
 
     foreach ($seedPath in $seedCandidates) {
@@ -457,8 +455,43 @@ function Ensure-BtQscV3Clz {
         return $clzPath
     }
 
-    Write-Warning "Keine CLZ-Basis zum Erzeugen von BT_QSC_V3.clz gefunden."
+    Write-Warning "Keine native CLZ-Basis zum Erzeugen von BT_QSC_V3.clz gefunden. QscQsys-CLZ-Fallbacks sind deaktiviert."
     return $null
+}
+
+function Assert-BtQscV3ClzIsNative {
+    param(
+        [string]$ClzPath
+    )
+
+    $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("btqscv3_native_check_" + [guid]::NewGuid().ToString("N"))
+    $tempClzPath = Join-Path ([System.IO.Path]::GetTempPath()) ("btqscv3_native_source_" + [guid]::NewGuid().ToString("N") + ".clz")
+    New-Item -ItemType Directory -Path $tempDir | Out-Null
+
+    try {
+        Copy-Item $ClzPath $tempClzPath -Force
+        [System.IO.Compression.ZipFile]::ExtractToDirectory($tempClzPath, $tempDir)
+
+        $nativeDllPath = Join-Path $tempDir "BT_QSC_V3.dll"
+        $legacyDllPath = Join-Path $tempDir "QscQsys.dll"
+
+        if (-not (Test-Path $nativeDllPath)) {
+            throw "BT_QSC_V3.clz ist nicht BT-nativ: eingebettete Haupt-DLL BT_QSC_V3.dll fehlt."
+        }
+
+        if (Test-Path $legacyDllPath) {
+            throw "BT_QSC_V3.clz ist nicht BT-nativ: QscQsys.dll ist weiterhin in der CLZ enthalten."
+        }
+    }
+    finally {
+        if (Test-Path $tempDir) {
+            Remove-Item $tempDir -Recurse -Force
+        }
+
+        if (Test-Path $tempClzPath) {
+            Remove-Item $tempClzPath -Force
+        }
+    }
 }
 
 function Update-QscQsysClz {
@@ -527,9 +560,10 @@ function Update-BtQscV3Clz {
 
     $clzPath = Ensure-BtQscV3Clz -ScriptRoot $ScriptRoot
     if (-not $clzPath -or -not (Test-Path $clzPath)) {
-        Write-Warning "BT_QSC_V3.clz nicht gefunden: $clzPath"
-        return
+        throw "BT_QSC_V3.clz fehlt. Der BT-Build verwendet keine QscQsys-CLZ-Fallbacks mehr. Lege zuerst eine native BT_QSC_V3.clz bereit."
     }
+
+    Assert-BtQscV3ClzIsNative -ClzPath $clzPath
 
     $backupPath = "$clzPath.bak"
     if (-not (Test-Path $backupPath)) {
@@ -554,11 +588,11 @@ function Update-BtQscV3Clz {
             Remove-Item $btXmlPath -Force
         }
 
-        Copy-Item $OutputDllPath (Join-Path $tempDir "QscQsys.dll") -Force
+        Copy-Item $OutputDllPath (Join-Path $tempDir "$AssemblyName.dll") -Force
 
         $xmlSourcePath = Get-AssemblyXmlSource -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
         if (Test-Path $xmlSourcePath) {
-            Copy-Item $xmlSourcePath (Join-Path $tempDir "QscQsys.xml") -Force
+            Copy-Item $xmlSourcePath (Join-Path $tempDir "$AssemblyName.xml") -Force
         }
 
         Remove-Item $clzPath -Force
@@ -637,10 +671,7 @@ if ($Target -ne "Clean") {
         @{ Directory = (Join-Path $scriptRoot "Module\SPlsWork"); FileName = "$AssemblyName.dll" }
     )
 
-    if ($AssemblyName -eq "QscQsys") {
-        $syncTargets += @{ Directory = (Join-Path $scriptRoot "BT_Modules\SPlsWork"); FileName = "$AssemblyName.dll" }
-    }
-    elseif ($AssemblyName -eq "BT_QSC_V3") {
+    if ($AssemblyName -eq "BT_QSC_V3") {
         $syncTargets += @{ Directory = (Join-Path $scriptRoot "BT_Modules"); FileName = "$AssemblyName.dll" }
     }
 
