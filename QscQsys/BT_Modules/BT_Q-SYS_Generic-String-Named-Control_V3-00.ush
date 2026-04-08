@@ -76,7 +76,7 @@
   SymJam=NonExclusive
   FileName=BT_Q-SYS_Generic-String-Named-Control_V3-00.ush
   SIMPLPlusModuleEncoding=0
-  clz1=QscQsys
+  clz1=BT_QSC_V3
 [END]
 [BEGIN]
   ObjTp=Dp

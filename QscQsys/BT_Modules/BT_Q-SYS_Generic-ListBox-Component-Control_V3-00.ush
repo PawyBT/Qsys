@@ -11,8 +11,6 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  IncludePath1=.
-  IncludePath2=..\\SIMPL
   Cmn1=BT_Q-SYS_Generic-ListBox-Component-Control_V3-00\\Programmierer:
   Cmn2=||1pawy / stwu\\\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen||1
   Cmn3=aus "Qsys Generic ListBox Component Control.usp"\\-BT-Formatierung||1

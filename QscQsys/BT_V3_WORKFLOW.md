@@ -1,105 +1,138 @@
 # BT V3 Workflow
 
-## Zielbild
+## Uebersicht
 
-Der aktuelle BT-Stand liegt in `Qsys/QscQsys/BT_Modules` und ist auf `V3-00` sowie die Library `BT_QSC_V3` standardisiert.
+Dieses Repo basiert auf dem Open-Source-Projekt [QscQsys](https://github.com/artnavsegda/QscQsys) (C#-Library fuer Crestron/Q-SYS).
+Die C#-Klassen bleiben unveraendert im Namespace `QscQsys`, damit Upstream-Aenderungen problemlos gemerged werden koennen.
 
-Wenn kuenftig nur noch mit den neuen BT-Dateien gearbeitet werden soll, dann ist das moeglich. In diesem Fall sind die Dateien in `BT_Modules` der fuehrende Stand.
+Der Build erzeugt die Library unter dem Namen **BT_QSC_V3** (DLL, CLZ, XML). Das Renaming passiert vollstaendig ueber MSBuild-Parameter und das Build-Script — kein C#-Code wird dafuer geaendert.
 
-## Empfohlener Alltag ohne Generator
+## Verzeichnisstruktur
 
-Wenn keine automatische Ableitung aus `Module` mehr gewuenscht ist, dann so vorgehen:
-
-1. Logik direkt in den Dateien unter `Qsys/QscQsys/BT_Modules` anpassen.
-2. Wenn nur `.usp` oder `.ush` angepasst wurden: danach das betroffene Modul oder den gesamten V3-Satz kompilieren.
-3. Wenn zusaetzlich C#-Logik in `QscQsys` angepasst wurde: zuerst `BT_QSC_V3` neu bauen, danach die BT-Module kompilieren.
-4. Den Generator **nicht** erneut fuer dieses Modul laufen lassen, wenn die manuelle BT-Datei der neue Master sein soll.
-
-Wichtig: `generate_bt_usp.ps1` ueberschreibt die erzeugten Dateien in `BT_Modules`. Wer manuell in `BT_Modules` aendert und danach erneut generiert, verliert diese manuellen Anpassungen im betroffenen Modul.
-
-## Wann der Generator noch sinnvoll ist
-
-Der Generator ist nur noch sinnvoll, wenn Aenderungen bewusst aus den Dateien in `Qsys/QscQsys/Module` in den BT-Stand uebernommen werden sollen, zum Beispiel:
-
-1. neue Basislogik aus einem Modul nachziehen,
-2. ein BT-Modul neu aufbauen,
-3. Header- und Parameter-Block-Konventionen erneut konsistent erzeugen.
-
-## Gesamten V3-Satz neu erzeugen
-
-Arbeitsverzeichnis: `Qsys/QscQsys`
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\generate_bt_usp.ps1
+```
+Qsys/QscQsys/
+  QscQsys/              C#-Quellcode (Upstream-kompatibel, nicht umbenennen)
+  QscQsys.sln           Visual-Studio-Solution
+  build.ps1             Build-Script (kompiliert, CLZ-Update, Deploy)
+  generate_bt_usp.ps1   Generator: erzeugt BT-Module aus Module/-Vorlagen
+  BT_Modules/           Fuehrender Ort fuer BT V3 Module + Artefakte
+  Module/               Upstream-Originaldateien (USP-Vorlagen)
+  old_BT_Modules/       Legacy V1-Module (Donor fuer Generator)
+  SIMPL/                SIMPL-Testprogramme und compiled-Pakete
 ```
 
-Danach optional kompletter Compile:
+## Kompilieren
 
-```powershell
-Get-ChildItem .\BT_Modules -Filter *V3-00.usp |
-  Sort-Object Name |
-  ForEach-Object { & "C:\Program Files (x86)\Crestron\SIMPL\SPlusCC.exe" /rebuild $_.FullName /target series4 }
-```
-
-## BT_QSC_V3 Build und CLZ
-
-Fuer die BT-Module ist `BT_Modules` jetzt der fuehrende Ort fuer `BT_QSC_V3.dll`, `BT_QSC_V3.h`, `BT_QSC_V3.inf` und `BT_QSC_V3.xml`.
-
-Die BT-`usp` referenzieren die Library direkt aus dem Modulordner. `BT_Modules\SPlsWork` ist damit kein gepflegter Quellort mehr fuer die BT-Library.
-
-Die BT-Module referenzieren ueber `clz1=BT_QSC_V3` weiterhin die Datei `BT_QSC_V3.clz`. Fuer die BT-Linie gilt jetzt bewusst: Es gibt keinen stillen Rueckfall mehr auf `QscQsys.clz`.
-
-Wenn `BT_QSC_V3.clz` fehlt oder intern weiter `QscQsys.dll` statt `BT_QSC_V3.dll` enthaelt, bricht der BT-Build jetzt mit einer klaren Fehlermeldung ab. Damit wird eine scheinbar erfolgreiche, technisch aber weiterhin QSC-basierte BT-Library vermieden.
-
-Fuer `BT_QSC_V3` wird ausserdem eine frische XML-Dokumentation mit dem BT-Assemblynamen erzeugt und in die BT-Artefakte geschrieben.
-
-Deshalb gilt fuer Aenderungen an der BT-Library:
+### 1. C#-Library bauen (BT_QSC_V3)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -AssemblyName BT_QSC_V3
 ```
 
-Dieser Build macht jetzt vier Dinge:
+Oder ueber VS Code: Task **"Build BT_QSC_V3 Release"**.
 
-1. erzeugt `BT_QSC_V3.dll`,
-2. synchronisiert DLL und XML nach `BT_Modules`,
-3. aktualisiert die eingebettete Haupt-DLL in `BT_Modules\BT_QSC_V3.clz`, aber nur wenn diese CLZ bereits BT-nativ ist.
-4. erzeugt eine frische XML-Dokumentation aus der aktuellen Assembly und schreibt sie in `BT_QSC_V3.clz` und `BT_QSC_V3_Output`.
+Das Script macht:
+1. Kompiliert `QscQsys.csproj` mit `/p:AssemblyName=BT_QSC_V3`
+2. Kopiert `BT_QSC_V3.dll` + `.xml` nach `BT_Modules/`
+3. Aktualisiert `BT_QSC_V3.clz` (DLL, XML, manifest.info, manifest.ser, config)
+4. Aktualisiert `BT_QSC_V3_Output/` und alle `*_compiled`-Pakete
 
-Wichtig: `build.ps1 -AssemblyName BT_QSC_V3` erzeugt keine BT-CLZ mehr aus `QscQsys.clz`. Ebenso kopiert `generate_bt_usp.ps1` keine QSC-CLZ mehr nach `BT_Modules`.
+### 2. BT-Module kompilieren (SIMPL+)
 
-Praktische Regel:
-
-1. Aenderung nur in BT-Moduldateien: kein `BT_QSC_V3`-Build noetig.
-2. Aenderung in `Qsys/QscQsys/QscQsys/*.cs`: immer zuerst `build.ps1 -AssemblyName BT_QSC_V3`, dann BT-Compile.
-
-Optionaler Kontrollpfad:
-
-`BT_Modules\BT_QSC_V3_Output`
-
-Dort liegen die aktuell gestageten Dateien `dll`, `h`, `inf`, `xml` und `clz`, falls ein manueller Vergleich noetig ist. Der Ordner ist ein Kontrollpfad, nicht der produktive Quellort fuer den Compile.
-
-## Nur einzelne Module generieren
-
-Ja, das geht jetzt.
-
-`generate_bt_usp.ps1` unterstuetzt den Parameter `-Module`.
-
-Erlaubt sind zum Beispiel:
-
-1. Source-Dateiname aus `Module`, z. B. `Qsys Router AutoMute.usp`
-2. BT-Ausgabedatei, z. B. `BT_Q-SYS_Router-AutoMute_V3-00.usp`
-3. ein markanter Teil des Namens, z. B. `Router-AutoMute`
-
-Beispiele:
+Einzelnes Modul:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\generate_bt_usp.ps1 -Module "Qsys Router AutoMute.usp"
+& "C:\Program Files (x86)\Crestron\SIMPL\SPlusCC.exe" /rebuild .\BT_Modules\BT_Q-SYS_Core_V3-00.usp /target series4
 ```
 
+Alle V3-Module auf einmal ueber VS Code: Task **"Compile all BT USP V3 Series 4"**.
+
+### 3. Reihenfolge bei Aenderungen
+
+| Aenderung an...          | Vorgehen                                  |
+|--------------------------|-------------------------------------------|
+| Nur `.usp` / `.ush`     | Nur Schritt 2 (SIMPL+ Compile)            |
+| C#-Code (`QscQsys/*.cs`) | Schritt 1, dann Schritt 2                 |
+
+## BT-Module generieren (optional)
+
+Der Generator leitet BT-Module aus den Upstream-Dateien in `Module/` ab:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\generate_bt_usp.ps1 -Module "BT_Q-SYS_Core_V3-00.usp"
+powershell -ExecutionPolicy Bypass -File .\generate_bt_usp.ps1
 ```
+
+Oder fuer einzelne Module:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\generate_bt_usp.ps1 -Module "Router-AutoMute"
+```
+
+**Achtung:** Der Generator ueberschreibt Dateien in `BT_Modules/`. Wer manuell in `BT_Modules/` aendert und danach erneut generiert, verliert diese Anpassungen.
+
+## Upstream-Aenderungen uebernehmen
+
+Das Upstream-Repo ist [github.com/artnavsegda/QscQsys](https://github.com/artnavsegda/QscQsys).
+
+### Einmalig: Upstream Remote hinzufuegen
+
+```bash
+git remote add upstream https://github.com/artnavsegda/QscQsys.git
+```
+
+### Aenderungen holen und mergen
+
+```bash
+git fetch upstream
+git merge upstream/master
+```
+
+Da die C#-Dateien nicht umbenannt sind, gibt es in `QscQsys/*.cs` normalerweise keine Konflikte. Moegliche Konfliktstellen:
+- `QscQsys.csproj` (falls Upstream die Condition auf AssemblyName aendert)
+- `build.ps1` / `generate_bt_usp.ps1` (existieren nur in diesem Fork)
+- Dateien in `Module/` (Upstream-Originale, kein Problem)
+
+### Nach dem Merge
+
+1. `build.ps1 -AssemblyName BT_QSC_V3` ausfuehren
+2. Optional `generate_bt_usp.ps1` ausfuehren um BT-Module zu aktualisieren
+3. BT-Module kompilieren
+
+## Technische Details
+
+### Warum funktioniert das Renaming?
+
+Die `.csproj` hat eine bedingte Deklaration:
+
+```xml
+<AssemblyName Condition=" '$(AssemblyName)' == '' ">QscQsys</AssemblyName>
+```
+
+`build.ps1` uebergibt `/p:AssemblyName=BT_QSC_V3` an MSBuild. Der Namespace bleibt intern `QscQsys`, nur der Output-Dateiname aendert sich.
+
+### CLZ-Inhalt
+
+Die `BT_QSC_V3.clz` enthaelt:
+
+| Datei                  | Beschreibung                       |
+|------------------------|------------------------------------|
+| `BT_QSC_V3.dll`       | Kompilierte Library                |
+| `BT_QSC_V3.xml`       | XML-Dokumentation                  |
+| `BT_QSC_V3.config`    | Crestron Programm-Info             |
+| `manifest.info`        | Abhaengigkeiten + MD5-Hashes       |
+| `manifest.ser`         | Serialisiertes Manifest (GZip/JSON)|
+| `SimplSharp*.dll`      | Crestron Runtime-Dependencies      |
+| `Newtonsoft.Json.*.dll`| JSON-Library                       |
+
+### VS Code Tasks
+
+| Task                                  | Beschreibung                          |
+|---------------------------------------|---------------------------------------|
+| Build BT_QSC_V3 Release              | C#-Build + CLZ-Update                 |
+| Build QscQsys Release                | Build mit Original-Assemblyname       |
+| Regenerate BT V3 Modules             | Generator ausfuehren                  |
+| Compile all BT USP V3 Series 4       | Alle V3 USP-Module kompilieren        |
+| Compile active BT USP Series 4       | Aktuell offene USP-Datei kompilieren  |
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\generate_bt_usp.ps1 -Module "Router-AutoMute","Snapshot-Controller"

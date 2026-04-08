@@ -11,8 +11,6 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  IncludePath1=.
-  IncludePath2=..\\SIMPL
   Cmn1=BT_Q-SYS_Generic-Integer-Named-Control_V3-00\\Programmierer: pawy||1
   Cmn2=/ stwu\\\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen||1
   Cmn3=aus "Qsys Generic Integer Named Control.usp"\\-BT-Formatierung und||1

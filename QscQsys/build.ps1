@@ -5,7 +5,7 @@ param(
     [ValidateSet("Build", "Rebuild", "Clean")]
     [string]$Target = "Build",
 
-    [string]$AssemblyName = "QscQsys",
+    [string]$AssemblyName = "BT_QSC_V3",
 
     [switch]$PublishToSimpl
 )
@@ -270,7 +270,7 @@ function Get-AssemblyXmlSource {
 
     if ($AssemblyName -eq "BT_QSC_V3") {
         $generatedXmlPath = Join-Path ([System.IO.Path]::GetTempPath()) ("$AssemblyName-" + [guid]::NewGuid().ToString("N") + ".xml")
-        New-AssemblyXmlDoc -AssemblyPath $OutputDllPath -XmlPath $generatedXmlPath -AssemblyDisplayName $AssemblyName
+        New-AssemblyXmlDoc -AssemblyPath $OutputDllPath -XmlPath $generatedXmlPath -AssemblyDisplayName "QscQsys"
         return $generatedXmlPath
     }
 
@@ -442,7 +442,9 @@ function Ensure-BtQscV3Clz {
 
     $seedCandidates = @(
         (Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3.clz.bak"),
-        (Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3_Output\BT_QSC_V3.clz")
+        (Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3_Output\BT_QSC_V3.clz"),
+        (Join-Path $ScriptRoot "SIMPL\QscQsys.clz"),
+        (Join-Path $ScriptRoot "Module\QscQsys.clz")
     ) | Select-Object -Unique
 
     foreach ($seedPath in $seedCandidates) {
@@ -455,43 +457,8 @@ function Ensure-BtQscV3Clz {
         return $clzPath
     }
 
-    Write-Warning "Keine native CLZ-Basis zum Erzeugen von BT_QSC_V3.clz gefunden. QscQsys-CLZ-Fallbacks sind deaktiviert."
+    Write-Warning "Keine CLZ-Basis zum Erzeugen von BT_QSC_V3.clz gefunden."
     return $null
-}
-
-function Assert-BtQscV3ClzIsNative {
-    param(
-        [string]$ClzPath
-    )
-
-    $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("btqscv3_native_check_" + [guid]::NewGuid().ToString("N"))
-    $tempClzPath = Join-Path ([System.IO.Path]::GetTempPath()) ("btqscv3_native_source_" + [guid]::NewGuid().ToString("N") + ".clz")
-    New-Item -ItemType Directory -Path $tempDir | Out-Null
-
-    try {
-        Copy-Item $ClzPath $tempClzPath -Force
-        [System.IO.Compression.ZipFile]::ExtractToDirectory($tempClzPath, $tempDir)
-
-        $nativeDllPath = Join-Path $tempDir "BT_QSC_V3.dll"
-        $legacyDllPath = Join-Path $tempDir "QscQsys.dll"
-
-        if (-not (Test-Path $nativeDllPath)) {
-            throw "BT_QSC_V3.clz ist nicht BT-nativ: eingebettete Haupt-DLL BT_QSC_V3.dll fehlt."
-        }
-
-        if (Test-Path $legacyDllPath) {
-            throw "BT_QSC_V3.clz ist nicht BT-nativ: QscQsys.dll ist weiterhin in der CLZ enthalten."
-        }
-    }
-    finally {
-        if (Test-Path $tempDir) {
-            Remove-Item $tempDir -Recurse -Force
-        }
-
-        if (Test-Path $tempClzPath) {
-            Remove-Item $tempClzPath -Force
-        }
-    }
 }
 
 function Update-QscQsysClz {
@@ -560,10 +527,9 @@ function Update-BtQscV3Clz {
 
     $clzPath = Ensure-BtQscV3Clz -ScriptRoot $ScriptRoot
     if (-not $clzPath -or -not (Test-Path $clzPath)) {
-        throw "BT_QSC_V3.clz fehlt. Der BT-Build verwendet keine QscQsys-CLZ-Fallbacks mehr. Lege zuerst eine native BT_QSC_V3.clz bereit."
+        Write-Warning "BT_QSC_V3.clz nicht gefunden: $clzPath"
+        return
     }
-
-    Assert-BtQscV3ClzIsNative -ClzPath $clzPath
 
     $backupPath = "$clzPath.bak"
     if (-not (Test-Path $backupPath)) {
@@ -578,14 +544,14 @@ function Update-BtQscV3Clz {
         Copy-Item $clzPath $tempClzPath -Force
         [System.IO.Compression.ZipFile]::ExtractToDirectory($tempClzPath, $tempDir)
 
-        $btDllPath = Join-Path $tempDir "$AssemblyName.dll"
-        if (Test-Path $btDllPath) {
-            Remove-Item $btDllPath -Force
+        $legacyDllPath = Join-Path $tempDir "QscQsys.dll"
+        if (Test-Path $legacyDllPath) {
+            Remove-Item $legacyDllPath -Force
         }
 
-        $btXmlPath = Join-Path $tempDir "$AssemblyName.xml"
-        if (Test-Path $btXmlPath) {
-            Remove-Item $btXmlPath -Force
+        $legacyXmlPath = Join-Path $tempDir "QscQsys.xml"
+        if (Test-Path $legacyXmlPath) {
+            Remove-Item $legacyXmlPath -Force
         }
 
         Copy-Item $OutputDllPath (Join-Path $tempDir "$AssemblyName.dll") -Force
@@ -593,6 +559,76 @@ function Update-BtQscV3Clz {
         $xmlSourcePath = Get-AssemblyXmlSource -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
         if (Test-Path $xmlSourcePath) {
             Copy-Item $xmlSourcePath (Join-Path $tempDir "$AssemblyName.xml") -Force
+        }
+
+        # Update manifest.info: replace filenames and MD5 hashes
+        $manifestInfoPath = Join-Path $tempDir "manifest.info"
+        if (Test-Path $manifestInfoPath) {
+            $manifestContent = [System.IO.File]::ReadAllText($manifestInfoPath)
+
+            $oldDllHash = if ($manifestContent -match 'MainAssembly=QscQsys\.dll:([a-f0-9]+)') { $matches[1] } else { $null }
+            $oldXmlHash = if ($manifestContent -match 'MainAssemblyResource=QscQsys\.xml:([a-f0-9]+)') { $matches[1] } else { $null }
+
+            $newDllHash = Get-FileMd5Hash -Path (Join-Path $tempDir "$AssemblyName.dll")
+            $newXmlHash = Get-FileMd5Hash -Path (Join-Path $tempDir "$AssemblyName.xml")
+
+            $manifestContent = $manifestContent -replace 'QscQsys\.dll', "$AssemblyName.dll"
+            $manifestContent = $manifestContent -replace 'QscQsys\.xml', "$AssemblyName.xml"
+            $manifestContent = $manifestContent -replace 'QscQsys\.clz', "$AssemblyName.clz"
+
+            if ($oldDllHash -and $newDllHash) {
+                $manifestContent = $manifestContent -replace $oldDllHash, $newDllHash
+            }
+            if ($oldXmlHash -and $newXmlHash) {
+                $manifestContent = $manifestContent -replace $oldXmlHash, $newXmlHash
+            }
+
+            [System.IO.File]::WriteAllText($manifestInfoPath, $manifestContent, (New-Object System.Text.UTF8Encoding($false)))
+            Write-Host "Updated manifest.info"
+        }
+
+        # Update manifest.ser: GZip-compressed JSON with same replacements
+        $manifestSerPath = Join-Path $tempDir "manifest.ser"
+        if (Test-Path $manifestSerPath) {
+            $gzBytes = [System.IO.File]::ReadAllBytes($manifestSerPath)
+            $msIn = New-Object System.IO.MemoryStream(,$gzBytes)
+            $gzIn = New-Object System.IO.Compression.GZipStream($msIn, [System.IO.Compression.CompressionMode]::Decompress)
+            $srIn = New-Object System.IO.StreamReader($gzIn)
+            $jsonText = $srIn.ReadToEnd()
+            $srIn.Dispose()
+
+            $jsonText = $jsonText -replace 'QscQsys\.dll', "$AssemblyName.dll"
+            $jsonText = $jsonText -replace 'QscQsys\.xml', "$AssemblyName.xml"
+            $jsonText = $jsonText -replace 'QscQsys\.clz', "$AssemblyName.clz"
+
+            if ($oldDllHash -and $newDllHash) {
+                $jsonText = $jsonText -replace $oldDllHash, $newDllHash
+            }
+            if ($oldXmlHash -and $newXmlHash) {
+                $jsonText = $jsonText -replace $oldXmlHash, $newXmlHash
+            }
+
+            $msOut = New-Object System.IO.MemoryStream
+            $gzOut = New-Object System.IO.Compression.GZipStream($msOut, [System.IO.Compression.CompressionMode]::Compress)
+            $swOut = New-Object System.IO.StreamWriter($gzOut, [System.Text.Encoding]::UTF8)
+            $swOut.Write($jsonText)
+            $swOut.Dispose()
+            [System.IO.File]::WriteAllBytes($manifestSerPath, $msOut.ToArray())
+            $msOut.Dispose()
+            Write-Host "Updated manifest.ser"
+        }
+
+        # Rename QscQsys.config to BT_QSC_V3.config and update contents
+        $oldConfigPath = Join-Path $tempDir "QscQsys.config"
+        $newConfigPath = Join-Path $tempDir "$AssemblyName.config"
+        if (Test-Path $oldConfigPath) {
+            $configContent = [System.IO.File]::ReadAllText($oldConfigPath)
+            $configContent = $configContent -replace '<FriendlyName>QscQsys</FriendlyName>', "<FriendlyName>$AssemblyName</FriendlyName>"
+            $configContent = $configContent -replace '<SystemName>QscQsys</SystemName>', "<SystemName>$AssemblyName</SystemName>"
+            $configContent = $configContent -replace '<EntryPoint>QscQsys</EntryPoint>', "<EntryPoint>$AssemblyName</EntryPoint>"
+            [System.IO.File]::WriteAllText($newConfigPath, $configContent, (New-Object System.Text.UTF8Encoding($false)))
+            Remove-Item $oldConfigPath -Force
+            Write-Host "Renamed and updated config: $AssemblyName.config"
         }
 
         Remove-Item $clzPath -Force
