@@ -1,0 +1,111 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Boolean-Named-Control_V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Boolean-Named-Control_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "X_Old"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Boolean-Named-Control_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um Boolean Werte zu steuern z.B ein Button
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-SetBooleanStateOn
+ Disktreter On Wert, Signal ist High
+
+-SetBooleanStateOff
+ Disktreter Off Wert, Signal ist High
+
+-SetBooleanStateToggle
+ On oder Off wird aktiv, je nach Wert 1 = On 0 = Off
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-BooleanState
+ FB aktuelle Status
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-NamedControlName
+ Name des NamedControls
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+digital_input SetBooleanStateOn;
+digital_input SetBooleanStateOff;
+digital_input ToggleBooleanState;
+
+digital_output BooleanState;
+
+string_parameter  _skip_, _skip_, _skip_, CoreID[100], NamedControlName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+  	propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+
+QsysNamedControl booleanControl;
+
+push SetBooleanStateOn
+{
+    booleanControl.SetBoolean(1);
+}
+
+push SetBooleanStateOff
+{
+    booleanControl.SetBoolean(0);
+}
+
+push ToggleBooleanState
+{
+    if(BooleanState)
+        booleanControl.SetBoolean(0);
+    else
+        booleanControl.SetBoolean(1);
+}
+
+callback function NewBooleanChange(integer value, string x)
+{
+    BooleanState = value;
+}
+
+function Main()
+{
+    RegisterDelegate(booleanControl, newNamedControlChange, NewBooleanChange);
+    booleanControl.Initialize(CoreID, NamedControlName, 0);
+}

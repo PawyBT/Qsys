@@ -1,0 +1,98 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-String-Named-Control_V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-String-Named-Control_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Boolean-Named-Control_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um Serielle Werte zu steuern z.b Radio Namen
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-SetStringValue
+ Serieller Wert wird gesendet
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-StringValue
+ FB aktueller Wert
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-NamedControlName
+ Name des NamedControls
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+string_input SetStringValue[255];
+
+string_Output StringValue;
+
+string_parameter  _skip_, CoreID[100], NamedControlName[100];
+
+QsysNamedControl stringControl;
+
+threadsafe change SetStringValue
+{
+    string x[255];
+
+    if(SetStringValue = "")
+    {
+        stringControl.SetString("");
+    }
+    else
+    {
+        while(x != SetStringValue)
+        {
+            x = SetStringValue;
+            stringControl.SetString(x);
+        }
+    }
+}
+
+callback function NewStringChange(integer x, string value)
+{
+    StringValue = value;
+}
+
+function Main()
+{
+    RegisterDelegate(stringControl, newNamedControlChange, NewStringChange);
+    stringControl.Initialize(CoreID, NamedControlName, 0);
+}

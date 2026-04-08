@@ -1,0 +1,120 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Matrix-Mixer-Crosspoint_V1-00.usp
+Erzeugt			:   11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Matrix-Mixer-Crosspoint_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Matrix-Mixer-Crosspoint_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um die die Einzelnen Mutes in einem Matrix mixer anzusteuern
+Im QSC muss dafür bei den Mixer Properties "Crosspoint Mute Controls" aktiviert werden
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-MuteOn
+ Diskreter mute On Wert, Mute Button wird aktiv
+
+-MuteOff
+ Diskreter mute Off Wert, Mute Button wird inaktiv
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS: 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-MuteIsOn
+ FB ob Mute On aktiv ist
+
+-MuteIsOff
+ FB ob Mute Off aktiv ist
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher in den Makros hinterlegt werden muss
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+-Input
+ Port des Inputs vom Mixer
+
+-Output
+ Port des Outputs vom Mixer
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+Digital_Input MuteOn, MuteOff;
+Digital_Output MuteIsOn, MuteIsOff;
+
+String_Parameter _skip_,_skip_, CoreID[100], ComponentName[100];
+Integer_Parameter Input, Output;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "zone01-mixer01";
+#END_PARAMETER_PROPERTIES
+                                                     
+QsysMatrixMixerCrosspoint mixer;
+
+Push MuteOn
+{
+    mixer.SetCrossPoint(1);
+}
+
+Push MuteOff
+{
+    mixer.SetCrossPoint(0);
+}
+
+Callback Function onCrossPointValueChange(integer value)
+{
+    if(value = 1)
+    {
+        MuteIsOn = ON;
+        MuteIsOff = OFF;
+    }
+    else
+    {
+        MuteIsOn = OFF;
+        MuteIsOff = ON;
+    }
+}
+
+Function Main()
+{      
+    RegisterDelegate(mixer, newCrossPointValueChange, onCrossPointValueChange);             
+	mixer.Initialize(CoreID, ComponentName, Input, Output);
+}

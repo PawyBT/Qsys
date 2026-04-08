@@ -1,0 +1,123 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Boolean-Named-Control_V1-01.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   31.10.2023
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Boolean-Named-Control_V1-01"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Boolean-Named-Control_V1-01
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-01 / 11.01.2022
+-Diskrete Ausg�nge erg�nzt
+
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um Boolean Werte zu steuern z.B ein Button
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-SetBooleanStateOn
+ Disktreter On Wert, Signal ist High
+
+-SetBooleanStateOff
+ Disktreter Off Wert, Signal ist High
+
+-SetBooleanStateToggle
+ On oder Off wird aktiv, je nach Wert 1 = On 0 = Off
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-BooleanStateOn
+ FB Boolean State On
+
+-BooleanStateOff
+ FB Boolean State Off
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-NamedControlName
+ Name des NamedControls
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+digital_input SetBooleanStateOn;
+digital_input SetBooleanStateOff;
+digital_input ToggleBooleanState;
+
+digital_output BooleanStateOn, BooleanStateOff;
+
+string_parameter  _skip_, _skip_, _skip_, CoreID[100], NamedControlName[100];
+
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+  	propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+integer BooleanState;
+
+QsysNamedControl booleanControl;
+
+push SetBooleanStateOn
+{
+    booleanControl.SetBoolean(1);
+}
+
+push SetBooleanStateOff
+{
+    booleanControl.SetBoolean(0);
+}
+
+push ToggleBooleanState
+{
+    if(BooleanStateOn)
+        booleanControl.SetBoolean(0);
+    else
+        booleanControl.SetBoolean(1);
+}
+
+callback function NewBooleanChange(integer value, string x)
+{
+    BooleanState = value;
+	BooleanStateOn = BooleanState;
+	BooleanStateOff = !BooleanState;
+}
+
+function Main()
+{
+    RegisterDelegate(booleanControl, newNamedControlChange, NewBooleanChange);
+    booleanControl.Initialize(CoreID, NamedControlName, 0);
+}

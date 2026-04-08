@@ -1,0 +1,128 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Snapshot-Controller_V3-00.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Snapshot-Controller_V3-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Snapshot-Controller_V3-00
+Programmierer: pawy / stwu
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Snapshot Controller.usp"
+-BT-Formatierung und kompatible Parameter-Properties aus "BT_Q-SYS_Snapshot-Controller_V1-00.usp" uebernommen
+
+#HELP_END
+
+#DEFINE_CONSTANT MAX_SNAPSHOTS 32
+
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+Digital_Input _skip_, _skip_, _skip_, _skip_,Load, Save;
+Analog_Input Number;
+
+Digital_Output _skip_, _skip_, _skip_, _skip_,SnapshotActive[MAX_SNAPSHOTS];
+
+String_Parameter  CoreID[100], ComponentName[100];
+Integer_Parameter Mode, NumberOfSnapshots;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+   propDefaultValue = "zone01-preset";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES Mode
+   propList = { 1d , "LatchRecallSave"} , { 2d , "PulseRecallSave" };
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES NumberOfSnapshots
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propDefaultValue = 8d;
+#END_PARAMETER_PROPERTIES
+
+
+
+
+
+
+QsysSnapshot snapshot;
+
+Threadsafe Change Number
+{
+    integer x;
+
+    if(Mode = 1)
+    {
+        while(x != Number)
+        {
+            x = Number;
+
+            if(Load)
+            {
+                snapshot.LoadSnapshot(x);
+            }
+            else if (Save)
+            {
+                snapshot.SaveSnapshot(x);
+            }
+        }
+    }
+}
+
+Push Load
+{
+    if(Mode = 2)
+    {
+        snapshot.LoadSnapshot(Number);
+    }
+}
+
+Push Save
+{
+    if(Mode = 2)
+    {
+        snapshot.SaveSnapshot(Number);
+    }
+}
+
+callback function NewRecalledSnapshot(string cName, integer ss)
+{
+    SnapshotActive[ss] = ON;
+}
+
+callback function NewUnRecalledSnapshot(string cName, integer ss)
+{
+    SnapshotActive[ss] = OFF;
+}
+
+Function Main()
+{
+    RegisterDelegate(snapshot, onRecalledSnapshot, NewRecalledSnapshot);
+    RegisterDelegate(snapshot, onUnrecalledSnapshot, NewUnRecalledSnapshot);
+    
+    
+    
+
+    snapshot.Initialize(CoreID, ComponentName, NumberOfSnapshots);
+}

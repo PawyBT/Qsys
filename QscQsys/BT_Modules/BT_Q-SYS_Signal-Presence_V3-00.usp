@@ -1,0 +1,136 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Signal-Presence_V3-00.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Signal-Presence_V3-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Signal-Presence_V3-00
+Programmierer: pawy / stwu
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Signal Presence.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+Digital_Input _skiP_, _skiP_, _skiP_, _skiP_, InfiniteHold, PeakThresholdUp, PeakThresholdDown, HoldTimeUp, HoldTimeDown;
+
+Digital_Output SignalPresence1, SignalPresence2, SignalPresence3, SignalPresence4, InfiniteHoldIsOn;
+
+String_Output PeakThreshold, _skip_, HoldTime;
+
+QsysSignalPresence sp;  
+
+String_Parameter _skip_, _skip_,_skip_,_skip_,_skip_,_skip_,_skip_, _skip_,_skip_, CoreID[100], ComponentName[100];  
+Integer_Parameter Count;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+
+
+
+Push InfiniteHold
+{
+	if(InfiniteHoldIsOn)
+	{
+		sp.InfiniteHold(0);
+	}	   
+	else
+	{
+		sp.InfiniteHold(1);
+	}
+}
+
+Push PeakThresholdUp
+{
+	sp.ThresholdIncrement();
+}
+
+Push PeakThresholdDown
+{
+	sp.ThresholdDecrement();
+}
+
+Push HoldTimeUp
+{
+	sp.HoldTimeIncrement();
+}
+
+Push HoldTimeDown
+{
+	sp.HoldTimeDecrement();
+}
+
+Callback Function onSignalPresenceChange(string cName, integer index, integer value)
+{
+	switch(index)
+	{
+		case(1):
+		{
+			SignalPresence1 = value;
+		}
+		case(2):
+		{
+			SignalPresence2 = value;
+		}
+		case(3):
+		{
+			SignalPresence3 = value;
+		}
+		case(4):
+		{
+			SignalPresence4 = value;
+		}
+		Default:
+		{
+		}
+	}
+}
+
+Callback Function onPeakThresholdChange(string cName, string value)
+{
+	PeakThreshold = value;
+}
+
+Callback Function onHoldTimeChange(string cName, string value)
+{
+	HoldTime = value;
+}
+
+Callback Function onInfiniteHoldChange(string cName, integer value)
+{
+	InfiniteHoldIsOn = value;
+}
+
+Function Main()
+{
+	RegisterDelegate(sp, newSignalPresenceChange, onSignalPresenceChange);
+	RegisterDelegate(sp, newPeakThresholdChange, onPeakThresholdChange);
+	RegisterDelegate(sp, newHoldTimeChange, onHoldTimeChange);
+	RegisterDelegate(sp, newInfiniteHoldChange, onInfiniteHoldChange);
+	sp.Initialize(CoreID, ComponentName, Count);
+}

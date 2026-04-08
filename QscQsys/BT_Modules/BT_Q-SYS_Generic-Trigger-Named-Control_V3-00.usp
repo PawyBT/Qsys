@@ -1,0 +1,58 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Trigger-Named-Control_V3-00.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Trigger-Named-Control_V3-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Trigger-Named-Control_V3-00
+Programmierer: pawy / stwu
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Generic Trigger Named Control.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+digital_input Trigger;
+
+string_parameter _skip_, CoreID[100], NamedControlName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+
+
+QsysNamedControl booleanControl;
+
+push Trigger
+{
+    booleanControl.SetBoolean(1);
+}
+
+function Main()
+{
+    booleanControl.Initialize(CoreID, NamedControlName, 0);
+}

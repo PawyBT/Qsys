@@ -33,6 +33,7 @@ Integer_Parameter OutputNumber;
 
                                                        
 QsysRouter router;
+integer currentInput;
 
 Threadsafe Change InputSet
 {
@@ -53,6 +54,7 @@ Threadsafe Change InputSet
 
 Callback Function onRouterInputChange(string cName, integer in)
 {
+    currentInput = in;
     if (router.CurrentMuteSPlus = 0)
         InputValue = in;
 }
@@ -60,7 +62,7 @@ Callback Function onRouterInputChange(string cName, integer in)
 Callback Function onOutputMuteChange(string cName, integer value)
 {
 	if (value = 0) {
-        InputValue = router.CurrentSelectedInput;
+        InputValue = currentInput;
     } else {
         InputValue = 0;
     }

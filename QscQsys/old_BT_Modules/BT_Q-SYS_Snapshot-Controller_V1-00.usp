@@ -1,0 +1,152 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Snapshot-Controller_V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                 
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Snapshot-Controller_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Snapshot-Controller_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um Snapshots zu steuern
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-Load
+ Trigger um ein Snapshot aufzurufen
+
+-Save
+ Trigger um ein Snapshot zu speichern
+
+-Number
+ Nummer des aufzurufenden/speichernden Presets
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-SnapshotActive
+ FB welcher Snapshot aktiv ist
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+-Mode
+ Zwei möglichkeiten um das Preset zu aufzurufen/speichern
+ LatchRecallSave[1] = Reagiert auf den Change Event vom Input Number
+ PulseRecallSave[2] = Reagiert auf den Push Load/Save Event
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+Digital_Input Load, Save;
+Analog_Input Number;
+
+Digital_Output SnapshotActive[8,8];
+
+String_Parameter _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, _skip_, CoreID[100], ComponentName[100];
+Integer_Parameter Mode;
+
+#BEGIN_PARAMETER_PROPERTIES Mode
+    propList = { 1d , "LatchRecallSave"} , { 2d , "PulseRecallSave" };
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "zone01-preset";
+#END_PARAMETER_PROPERTIES
+
+QsysSnapshot snapshot;
+
+Threadsafe Change Number
+{
+    integer x;
+
+    if(Mode = 1)
+    {
+        while(x != Number)
+        {
+            x = Number;
+
+            if(Load)
+            {
+                snapshot.LoadSnapshot(x);
+            }
+            else if (Save)
+            {
+                snapshot.SaveSnapshot(x);
+            }
+        }
+    }
+}
+
+Push Load
+{
+    if(Mode = 2)
+    {
+        snapshot.LoadSnapshot(Number);
+    }
+}
+
+Push Save
+{
+    if(Mode = 2)
+    {
+        snapshot.SaveSnapshot(Number);
+    }
+}
+
+callback function NewRecalledSnapshot(integer ss)
+{
+    SnapshotActive[ss] = ON;
+}
+
+callback function NewUnRecalledSnapshot(integer ss)
+{
+    SnapshotActive[ss] = OFF;
+}
+
+Function Main()
+{
+    RegisterDelegate(snapshot, onRecalledSnapshot, NewRecalledSnapshot);
+    RegisterDelegate(snapshot, onUnrecalledSnapshot, NewUnRecalledSnapshot);
+    
+    
+    
+
+    snapshot.Initialize(CoreID, ComponentName);
+}

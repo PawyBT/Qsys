@@ -1,0 +1,227 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Volume_Control_V1-00.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   1.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Volume_Control_V1-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "QscQsys"
+
+#HELP_BEGIN
+BT_Q-SYS_Volume_Control_V1-00
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um ein Gain zu steuern
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-MuteOn
+ Diskreter mute On Wert, Mute Button wird aktiv
+
+-MuteOff
+ Diskreter mute Off Wert, Mute Button wird inaktiv
+
+-MuteToggle
+ Mute On oder Mute off wird aktiv, je nach Wert 1 = On 0 = Off
+
+-VolumeUp
+ Volume Up wird getriggert
+
+-VolumeDown
+ Volume Down wird getriggert
+
+-Volume
+ Disktreter Analoger Volume Wert
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-MuteIsOn
+ FB ob Mute On aktiv ist
+
+-MuteIsOff
+ FB ob Mute Off aktiv ist
+
+-VolumeValue
+ FB aktueller Volume Wert
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+-VolumeStep
+ Schritte wie viel gerampt werden soll bei VolumeUp und VolumeDown
+
+-VolumeRepeatTime
+ Zeit von minimum DB auf maximum DB zu rampen
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+Digital_Input MuteOn, MuteOff, MuteToggle, VolumeUp, VolumeDown;
+Analog_Input Volume;
+
+Digital_Output MuteIsOn, MuteIsOff;
+Analog_Output _skip_,_skip_,_skip_, VolumeValue;
+                                                    
+QsysFader fader;
+
+String_Parameter _skip_,_skip_,_skip_,_skip_,_skip_,_skip_, CoreID[100], ComponentName[100];                                       
+
+Integer_Parameter VolumeStep, VolumeRepeatTime;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "zone01-gain";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES VolumeStep
+    propDefaultValue = 6553d;
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES VolumeRepeatTime
+     propDefaultValue = 1s;
+#END_PARAMETER_PROPERTIES
+
+integer currentVolume;
+integer newDirection;
+
+function VolumeRepeat(integer direction)
+{
+	newDirection = direction;
+
+    if(newDirection = 1 && currentVolume <= 65535 - VolumeStep)
+    	fader.Volume(currentVolume + VolumeStep);
+    else if(newDirection = 1 && currentVolume > 65535 - VolumeStep)
+        fader.Volume(65535);
+	else if(newDirection = 0 && currentVolume >= 0 + VolumeStep)
+		fader.Volume(currentVolume - VolumeStep);
+    else if(newDirection = 0 && currentVolume < 0 + VolumeStep)
+        fader.Volume(0);
+
+    wait(VolumeRepeatTime, vRepeat)
+    {
+        VolumeRepeat(newDirection);
+    }
+}
+
+Push MuteOn
+{
+    fader.Mute(1);
+}
+
+Push MuteOff
+{
+    fader.Mute(0);
+}
+
+Push MuteToggle
+{
+    if(!MuteIsOn && MuteIsOff)
+    {
+        fader.Mute(1);
+    }
+    else if (MuteIsOn && !MuteIsOff)
+    {
+        fader.Mute(0);
+    }
+}
+
+Push VolumeUp
+{
+    VolumeRepeat(1);
+}
+
+Release VolumeUp
+{
+    CancelWait(vRepeat);
+}
+
+Push VolumeDown
+{
+    VolumeRepeat(0);
+}
+
+Release VolumeDown
+{
+    CancelWait(vRepeat);
+}
+
+Threadsafe Change Volume
+{
+    integer x;
+
+    if(Volume = 0)
+    {
+        fader.Volume(0);
+    }
+    else 
+    {
+        While(x != volume)
+        {
+            x = Volume;
+            fader.Volume(x);
+        }
+    }
+}
+
+Callback Function onVolumeChange(integer value)
+{
+    currentVolume = value;
+    VolumeValue = currentVolume;
+}
+
+Callback Function onMuteChange(integer value)
+{
+    switch(value)
+    {
+       case (1):
+       {
+           MuteIsOff = OFF;
+           MuteIsOn = ON;
+       }
+       case (0):
+       {
+           MuteIsOff = ON;
+           MuteIsOn = OFF;
+       }
+    }
+}
+
+Function Main()
+{              
+    RegisterDelegate(fader, newVolumeChange, onVolumeChange);
+    REgisterDelegate(fader, newMuteChange, onMuteChange); 
+    fader.Initialize(CoreID, ComponentName);                                  
+
+}
