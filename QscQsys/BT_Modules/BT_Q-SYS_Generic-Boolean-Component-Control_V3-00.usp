@@ -1,0 +1,83 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Boolean-Component-Control_V3-00.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Boolean-Component-Control_V3-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Boolean-Component-Control_V3-00
+Programmierer: pawy / stwu
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Generic Boolean Component Control.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+#HELP_END
+
+#INCLUDEPATH "."
+#INCLUDEPATH "..\\SIMPL"
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+digital_input SetBooleanStateOn;
+digital_input SetBooleanStateOff;
+digital_input ToggleBooleanState;
+
+digital_output BooleanState;
+
+string_parameter  _skip_, _skip_, _skip_, CoreID[100], ComponentName[100], ComponentControlName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+
+
+BoolGenericComponentControl booleanControl;
+
+push SetBooleanStateOn
+{
+    booleanControl.SetBoolean(1);
+}
+
+push SetBooleanStateOff
+{
+    booleanControl.SetBoolean(0);
+}
+
+push ToggleBooleanState
+{
+    if(BooleanState)
+        booleanControl.SetBoolean(0);
+    else
+        booleanControl.SetBoolean(1);
+}
+
+callback function DataChanged(string compName, string contName, integer value)
+{
+    BooleanState = value;
+}
+
+function Main()
+{
+    RegisterDelegate(booleanControl, DataChangedCallback, DataChanged);
+    booleanControl.Initialize(CoreID, ComponentName, ComponentControlName);
+}

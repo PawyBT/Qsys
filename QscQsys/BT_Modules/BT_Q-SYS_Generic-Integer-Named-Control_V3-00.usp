@@ -1,0 +1,125 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Integer-Named-Control_V3-00.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Integer-Named-Control_V3-00"  //Entspricht File-Name
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Integer-Named-Control_V3-00
+Programmierer: pawy / stwu
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Generic Integer Named Control.usp"
+-BT-Formatierung und kompatible Parameter-Properties aus "BT_Q-SYS_Generic-Integer-Named-Control_V1-00.usp" uebernommen
+
+#HELP_END
+
+#INCLUDEPATH "."
+#INCLUDEPATH "..\\SIMPL"
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+#DEFINE_CONSTANT true 1
+#DEFINE_CONSTANT false 0
+
+analog_input SetUnsignedIntegerValue, SetSignedIntegerValue;
+
+analog_Output IntegerValueScaled, IntegerValueUnscaled;
+
+string_parameter  _skip_, _skip_, CoreID[100], NamedControlName[100];
+integer_parameter ScaleUnsigned;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ScaleUnsigned
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propDefaultValue = 0d;
+   propList = { 0d , "No" } , { 1d , "Yes" };
+#END_PARAMETER_PROPERTIES
+
+
+
+
+QsysNamedControl integerControl;
+signed_long_integer intVal;
+integer changeSemephore;
+
+threadsafe change SetUnsignedIntegerValue
+{
+    integer x;
+	
+	if(SetUnsignedIntegerValue = 0)
+	{
+		integerControl.SetUnsignedInteger(0, ScaleUnsigned);
+	}
+	else 
+	{
+		While(x != SetUnsignedIntegerValue)
+		{
+			x = SetUnsignedIntegerValue;
+			integerControl.SetUnsignedInteger(x, ScaleUnsigned);
+		}
+	}
+}
+
+change SetSignedIntegerValue
+{
+    signed_long_integer x;
+    intVal = SetSignedIntegerValue;
+
+    if(changeSemephore)
+    {
+        changeSemephore = false;
+        if(intVal = 0)
+        {
+            x = intVal;
+            integerControl.SetSignedInteger(x, 0);
+        }
+        while(x != intVal)
+        {
+            x = intVal;
+            integerControl.SetSignedInteger(x, 0);
+        }
+
+        changeSemephore = true;
+    }
+}
+
+callback function NewUIntChange(string cName, integer value)
+{
+    IntegerValueScaled = value;
+}
+
+callback function NewIntChange(string cName, signed_integer value)
+{
+    IntegerValueUnscaled = value;
+}
+
+function Main()
+{
+    RegisterDelegate(integerControl, newNamedControlUIntChange, NewUIntChange);
+    RegisterDelegate(integerControl, newNamedControlIntChange, NewIntChange);
+    integerControl.Initialize(CoreID, NamedControlName, 1);
+
+    changeSemephore = true;
+}
