@@ -111,6 +111,7 @@
     <Compile Include="NamedComponents\GenericComponentControl\BoolGenericComponentControl.cs" />
     <Compile Include="NamedComponents\GenericComponentControl\IntegerGenericComponentControl.cs" />
     <Compile Include="NamedComponents\GenericComponentControl\ListGenericComponentControl.cs" />
+    <Compile Include="NamedComponents\GenericComponentControl\MultiStringGenericComponentControl.cs" />
     <Compile Include="NamedComponents\GenericComponentControl\StringGenericComponentControl.cs" />
     <Compile Include="NamedComponents\GenericComponentControl\TriggerGenericComponentControl.cs" />
     <Compile Include="NamedComponents\QsysMatrixMixerOutputFader.cs" />

@@ -108,7 +108,7 @@
         <member name="M:QscQsys.Communications.StringExtensions.ReplaceHex(System.String)" />
         <member name="M:QscQsys.Component.#ctor(System.Boolean)" />
         <member name="M:QscQsys.Component.Equals(QscQsys.Component)" />
-        <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[QscQsys.ControlName, BT_QSC_V3, Version=1.0.0.27935, Culture=neutral, PublicKeyToken=null]])" />
+        <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[QscQsys.ControlName, BT_QSC_V3, Version=1.0.0.20317, Culture=neutral, PublicKeyToken=null]])" />
         <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]])" />
         <member name="M:QscQsys.ComponentChange.#ctor" />
         <member name="M:QscQsys.ComponentChangeParams.#ctor" />
@@ -146,19 +146,19 @@
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangeStringValue(System.String)" />
-        <member name="M:QscQsys.Intermediaries.NamedComponent.Create(System.String,QscQsys.QsysCore,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.27935, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedComponent.Create(System.String,QscQsys.QsysCore,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.20317, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.GetComponentControls" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.GetComponentControlsSubscribe" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.LazyLoadComponentControl(System.String)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.LazyLoadComponentControl(System.String,System.Boolean)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.ToComponentSubscribeControls" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.TryGetComponentControl(System.String,QscQsys.Intermediaries.NamedComponentControl@)" />
-        <member name="M:QscQsys.Intermediaries.NamedComponentControl.Create(System.String,QscQsys.Intermediaries.NamedComponent,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.27935, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedComponentControl.Create(System.String,QscQsys.Intermediaries.NamedComponent,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.20317, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangeStringValue(System.String)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.ToControlName" />
-        <member name="M:QscQsys.Intermediaries.NamedControl.Create(System.String,QscQsys.QsysCore,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.27935, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedControl.Create(System.String,QscQsys.QsysCore,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.20317, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangeStringValue(System.String)" />
@@ -241,6 +241,13 @@
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl+NamedControlListSelectedItem.BeginInvoke(System.UInt16,Crestron.SimplSharp.SimplSharpString,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl+NamedControlListSelectedItem.EndInvoke(System.IAsyncResult)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl+NamedControlListSelectedItem.Invoke(System.UInt16,Crestron.SimplSharp.SimplSharpString)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.#ctor" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.Initialize(System.String,System.String,System.String,System.String,System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.SetString(System.UInt16,System.String)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl+IndexedStringChange.#ctor(System.Object,System.IntPtr)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl+IndexedStringChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,Crestron.SimplSharp.SimplSharpString,System.AsyncCallback,System.Object)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl+IndexedStringChange.EndInvoke(System.IAsyncResult)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl+IndexedStringChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,Crestron.SimplSharp.SimplSharpString)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.StringGenericComponentControl.#ctor" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.StringGenericComponentControl.SetString(System.String)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.StringGenericComponentControl+NamedControlStringChange.#ctor(System.Object,System.IntPtr)" />
@@ -800,6 +807,10 @@
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.UnsignedDataChangedCallback" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl.newNameControlListSelectedItemChange" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl.newNamedControlListChange" />
+        <member name="P:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.BaseControlName" />
+        <member name="P:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.ControlCount" />
+        <member name="P:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.newIndexedStringChange" />
+        <member name="P:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.Separator" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.StringGenericComponentControl.newNamedControlStringChange" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.TriggerGenericComponentControl.ControlName" />
         <member name="P:QscQsys.NamedComponents.QsysCamera.AutoFocusValue" />
@@ -1076,6 +1087,8 @@
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl+NamdControlListChange" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl+NamedControlListSelectedItem" />
+        <member name="T:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl" />
+        <member name="T:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl+IndexedStringChange" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.StringGenericComponentControl" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.StringGenericComponentControl+NamedControlStringChange" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.TriggerGenericComponentControl" />

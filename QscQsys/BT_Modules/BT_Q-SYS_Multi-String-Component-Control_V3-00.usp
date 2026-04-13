@@ -1,0 +1,122 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Multi-String-Component-Control_V3-00.usp
+Erzeugt         :   09.04.2026
+Letztes Update  :   09.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :   Mehrere String-Component-Controls mit durchnummeriertem Basisnamen
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Multi-String-Component-Control_V3-00"
+  #CATEGORY    "46" "Q-SYS"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Multi-String-Component-Control_V3-00
+Programmierer: pawy
+
+Steuert mehrere String-Component-Controls einer Q-SYS-Komponente ueber
+einen durchnummerierten Basisnamen.
+
+Parameter:
+  CoreID                ID des Q-SYS Core
+  ComponentName         Name der Q-SYS Komponente
+  BaseControlName       Basisname der Controls (z.B. "src")
+  NumberOfControls      Anzahl Controls (1..32)
+
+Daraus werden die Control-Namen erzeugt:
+  "src 1", "src 2", ... "src N"
+
+In/Outputs:
+  SetStringValue[i]     String-Wert an Control i senden
+  StringValue[i]        Feedback von Control i
+
+Nur soviele Controls wie NumberOfControls angegeben werden registriert.
+Im SIMPL-Programm die Symbolgroesse auf die benoetigte Anzahl setzen.
+
+#HELP_END
+
+#DEFINE_CONSTANT MAX_CONTROLS 32
+
+#INCLUDEPATH "."
+#INCLUDEPATH "..\SIMPL"
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+String_Input _skip_,_skip_,_skip_,_skip_,_skip_,SetStringValue[MAX_CONTROLS][255];
+
+String_Output _skip_,_skip_,_skip_,_skip_,_skip_,StringValue[MAX_CONTROLS];
+
+String_Parameter CoreID[100], ComponentName[100], BaseControlName[100];
+Integer_Parameter NumberOfControls;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES BaseControlName
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "src";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES NumberOfControls
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propBounds = 1d , 32d;
+   propDefaultValue = 1d;
+#END_PARAMETER_PROPERTIES
+
+MultiStringGenericComponentControl multiControl;
+
+Threadsafe Change SetStringValue
+{
+    Integer idx;
+    String val[255];
+
+    idx = GetLastModifiedArrayIndex();
+    If (idx < 1 || idx > NumberOfControls)
+        Return;
+
+    If (SetStringValue[idx] = "")
+    {
+        multiControl.SetString(idx, "");
+    }
+    Else
+    {
+        val = "";
+        While (val != SetStringValue[idx])
+        {
+            val = SetStringValue[idx];
+            multiControl.SetString(idx, val);
+        }
+    }
+}
+
+Callback Function NewIndexedStringChange(String cName, Integer index, String value)
+{
+    If (index >= 1 && index <= MAX_CONTROLS)
+        StringValue[index] = value;
+}
+
+Function Main()
+{
+    Integer i;
+
+    // Defaults setzen bis echte Werte vom Q-SYS kommen
+    For (i = 1 To NumberOfControls)
+    {
+        MakeString(StringValue[i], "%s %d", BaseControlName, i);
+    }
+
+    RegisterDelegate(multiControl, newIndexedStringChange, NewIndexedStringChange);
+    multiControl.Initialize(CoreID, ComponentName, BaseControlName, " ", NumberOfControls);
+}
