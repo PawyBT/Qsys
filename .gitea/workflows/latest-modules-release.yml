@@ -55,23 +55,7 @@ jobs:
           # Fetch existing release by tag (if present).
           release_json=$(curl -sS -H "Authorization: token ${GITEA_TOKEN}" "${API_URL}/releases/tags/${TAG}" || true)
 
-          release_id=$(RELEASE_JSON="$release_json" python3 - <<'PY'
-import json
-import os
-
-raw = os.environ.get("RELEASE_JSON", "").strip()
-if not raw:
-    print("")
-else:
-    try:
-        payload = json.loads(raw)
-    except Exception:
-        print("")
-    else:
-        rid = payload.get("id", "")
-        print(str(rid) if rid else "")
-PY
-)
+            release_id=$(printf '%s' "$release_json" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
 
           # Delete existing release so assets are always clean and current.
           if [ -n "${release_id}" ]; then
@@ -91,14 +75,12 @@ EOF
             -d "${create_payload}" \
             "${API_URL}/releases")
 
-          new_release_id=$(RELEASE_JSON="$created_json" python3 - <<'PY'
-import json
-import os
-
-payload = json.loads(os.environ["RELEASE_JSON"])
-print(payload["id"])
-PY
-)
+          new_release_id=$(printf '%s' "$created_json" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
+          if [ -z "${new_release_id}" ]; then
+            echo "Failed to parse release id from API response"
+            echo "$created_json"
+            exit 1
+          fi
 
           for file in dist/BT_Modules_latest.zip dist/BT_Modules_3-Series_latest.zip; do
             name=$(basename "$file")
