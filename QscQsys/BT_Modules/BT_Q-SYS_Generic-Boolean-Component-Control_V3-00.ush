@@ -32,8 +32,10 @@
   InputSigType2=Digital
   InputCue3=ToggleBooleanState
   InputSigType3=Digital
-  OutputCue1=BooleanState
+  OutputCue1=BooleanStateOn
   OutputSigType1=Digital
+  OutputCue2=BooleanStateOff
+  OutputSigType2=Digital
   ParamCue1=[Reference Name]
   ParamCue2=[~UNUSED~]
   ParamSigType2=Constant
@@ -51,8 +53,8 @@
   MaxVariableInputs=3
   MinVariableInputsList2=0
   MaxVariableInputsList2=0
-  MinVariableOutputs=1
-  MaxVariableOutputs=1
+  MinVariableOutputs=2
+  MaxVariableOutputs=2
   MinVariableOutputsList2=0
   MaxVariableOutputsList2=0
   MinVariableParams=6
@@ -61,7 +63,7 @@
   Expand2=expand_separately
   ProgramTree=Logic
   SymbolTree=46
-  UserSymTreeName=Q-SYS
+  UserSymTreeName=BT_Q-SYS_V3
   Hint=
   PdfHelp=
   HelpID= 

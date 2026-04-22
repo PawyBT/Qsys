@@ -16,6 +16,7 @@ Qsys/QscQsys/
   build.ps1             Build-Script (kompiliert, CLZ-Update, Deploy)
   generate_bt_usp.ps1   Generator: erzeugt BT-Module aus Module/-Vorlagen
   BT_Modules/           Fuehrender Ort fuer BT V3 Module + Artefakte
+  BT_Modules_3-Series/  3-Series-Pendants, gleiche Logik mit 3-Series-Librarynamen
   Module/               Upstream-Originaldateien (USP-Vorlagen)
   old_BT_Modules/       Legacy V1-Module (Donor fuer Generator)
   SIMPL/                SIMPL-Testprogramme und compiled-Pakete
@@ -26,13 +27,13 @@ Qsys/QscQsys/
 ### 1. C#-Library bauen (BT_QSC_V3)
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -AssemblyName BT_QSC_V3
+powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 Oder ueber VS Code: Task **"Build BT_QSC_V3 Release"**.
 
 Das Script macht:
-1. Kompiliert `QscQsys.csproj` mit `/p:AssemblyName=BT_QSC_V3`
+1. Kompiliert `QscQsys.csproj` immer als `BT_QSC_V3` im Release-Modus
 2. Kopiert `BT_QSC_V3.dll` + `.xml` nach `BT_Modules/`
 3. Aktualisiert `BT_QSC_V3.clz` (DLL, XML, manifest.info, manifest.ser, config)
 4. Aktualisiert `BT_QSC_V3_Output/` und alle `*_compiled`-Pakete
@@ -46,6 +47,19 @@ Einzelnes Modul:
 ```
 
 Alle V3-Module auf einmal ueber VS Code: Task **"Compile all BT USP V3 Series 4"**.
+
+Fuer 3-Series gilt dasselbe Prinzip mit `BT_Modules_3-Series`.
+Die Module werden inhaltlich wie `BT_Modules` behandelt, verwenden aber in den `.usp`-Dateien eine andere `#USER_SIMPLSHARP_LIBRARY`.
+Statt `BT_QSC_V3` wird dort `BT_QSC_V3_3-Series` referenziert.
+Technisch basiert das auf derselben Qsys-Library, die fuer 3-Series nur unter einem anderen Namen bereitgestellt wird.
+
+Einzelnes 3-Series-Modul:
+
+```powershell
+& "C:\Program Files (x86)\Crestron\SIMPL\SPlusCC.exe" /rebuild .\BT_Modules_3-Series\BT_Q-SYS_Volume_Control_V3-00_3-Series.usp /target series3
+```
+
+Alle 3-Series-Module auf einmal ueber VS Code: Task **"Compile all BT USP V3 Series 3"**.
 
 ### 3. Reihenfolge bei Aenderungen
 
@@ -94,7 +108,7 @@ Da die C#-Dateien nicht umbenannt sind, gibt es in `QscQsys/*.cs` normalerweise 
 
 ### Nach dem Merge
 
-1. `build.ps1 -AssemblyName BT_QSC_V3` ausfuehren
+1. `build.ps1` ausfuehren
 2. Optional `generate_bt_usp.ps1` ausfuehren um BT-Module zu aktualisieren
 3. BT-Module kompilieren
 
@@ -108,7 +122,7 @@ Die `.csproj` hat eine bedingte Deklaration:
 <AssemblyName Condition=" '$(AssemblyName)' == '' ">QscQsys</AssemblyName>
 ```
 
-`build.ps1` uebergibt `/p:AssemblyName=BT_QSC_V3` an MSBuild. Der Namespace bleibt intern `QscQsys`, nur der Output-Dateiname aendert sich.
+`build.ps1` baut fest den Release-Output `BT_QSC_V3`. Der Namespace bleibt intern `QscQsys`, nur der Output-Dateiname aendert sich.
 
 ### CLZ-Inhalt
 
@@ -129,7 +143,6 @@ Die `BT_QSC_V3.clz` enthaelt:
 | Task                                  | Beschreibung                          |
 |---------------------------------------|---------------------------------------|
 | Build BT_QSC_V3 Release              | C#-Build + CLZ-Update                 |
-| Build QscQsys Release                | Build mit Original-Assemblyname       |
 | Regenerate BT V3 Modules             | Generator ausfuehren                  |
 | Compile all BT USP V3 Series 4       | Alle V3 USP-Module kompilieren        |
 | Compile active BT USP Series 4       | Aktuell offene USP-Datei kompilieren  |
@@ -159,16 +172,16 @@ Wenn du doch noch gelegentlich generieren willst, dann vorher entscheiden, welch
 
 Vorhanden in `QSYS-Makros_2026/.vscode/tasks.json`:
 
-1. `Build QscQsys Release`
-2. `Build BT_QSC_V3 Release`
-3. `Compile active BT USP Series 4`
-4. `Regenerate BT V3 Modules`
-5. `Compile all BT USP V3 Series 4`
+1. `Build BT_QSC_V3 Release`
+2. `Compile active BT USP Series 4`
+3. `Regenerate BT V3 Modules`
+4. `Compile all BT USP V3 Series 4`
+5. `Compile all BT USP V3 Series 3`
 
 Fuer Aenderungen an der C#-Library kann jetzt entweder der Task oder direkt der Befehl verwendet werden:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -AssemblyName BT_QSC_V3
+powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 ## Fehlersuche

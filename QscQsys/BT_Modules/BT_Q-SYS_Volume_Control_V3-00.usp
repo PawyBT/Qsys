@@ -4,11 +4,11 @@
 /*
 Dealer Name     :   B+T BILD+TON AG
 File Name       :   BT_Q-SYS_Volume_Control_V3-00.usp
-Erzeugt         :   07.04.2026
-Letztes Update  :   07.04.2026
+Erzeugt         :   15.04.2026
+Letztes Update  :   15.04.2026
 Version         :   3.0
 Def. Version    :   Ja
-Programierer    :   pawy / stwu
+Programierer    :   pawy
 Spezielles      :
 Memo            :
 */
@@ -17,15 +17,15 @@ Memo            :
   Compiler Directives
 ***************************************************************************************************/
   #SYMBOL_NAME "BT_Q-SYS_Volume_Control_V3-00"  //Entspricht File-Name
-  #CATEGORY    "46" "Q-SYS"  // Custom
+  #CATEGORY    "46" "BT_Q-SYS_V33"  // Custom
 
 #HELP_BEGIN
 BT_Q-SYS_Volume_Control_V3-00
-Programmierer: pawy / stwu
+Programmierer    :   pawy
 
 Versionsdokumentation:
 
-V3-00 / 07.04.2026
+V3-00 / 15.04.2026
 -uebernommen aus "Qsys Fader.usp"
 -BT-Formatierung und kompatible Parameter-Properties aus "BT_Q-SYS_Volume_Control_V1-00.usp" uebernommen
 
@@ -39,16 +39,17 @@ V3-00 / 07.04.2026
 
 
 
-Digital_Input MuteOn, MuteOff, MuteToggle, VolumeUp, VolumeDown;
-Analog_Input Volume, VolumeDB;
+Digital_Input MuteOn, MuteOff, MuteToggle, VolUp, VolDn;
+Analog_Input Volume;
+// Analog_Input VolumeDB;
 
 Digital_Output MuteIsOn, MuteIsOff;
-String_Output _skip_, _skip_, VolumeValue;
-Analog_Output VolumePrecentage;
+String_Output _skip_, _skip_, FB_Volume_dB;
+Analog_Output FB_Volume;
 
 String_Parameter _skip_,_skip_,_skip_,_skip_,_skip_,_skip_, _skip_, CoreID[100], ComponentName[100];                                       
 
-Integer_Parameter VolumeStep, VolumeRepeatTime, VolumeHoldTillRepeatTime, GainDisplayRoundingMode;
+Integer_Parameter GainDisplayRoundingMode;
 
 #BEGIN_PARAMETER_PROPERTIES CoreID
    propValidUnits = unitString;
@@ -56,20 +57,16 @@ Integer_Parameter VolumeStep, VolumeRepeatTime, VolumeHoldTillRepeatTime, GainDi
    propDefaultValue = "av-dsp01";
 #END_PARAMETER_PROPERTIES
 #BEGIN_PARAMETER_PROPERTIES ComponentName
-   propDefaultValue = "zone01-gain";
-#END_PARAMETER_PROPERTIES
-#BEGIN_PARAMETER_PROPERTIES VolumeStep
-   propDefaultValue = 6553d;
-#END_PARAMETER_PROPERTIES
-#BEGIN_PARAMETER_PROPERTIES VolumeRepeatTime
-   propValidUnits = unitTime;
-   propDefaultValue = 1s;
+   propDefaultValue = "room01-vol";
 #END_PARAMETER_PROPERTIES
 #BEGIN_PARAMETER_PROPERTIES GainDisplayRoundingMode
    propValidUnits = unitDecimal;
    propDefaultUnit = unitDecimal;
    propDefaultValue = 2d;
+   propList = { 0d , "Raw" } , { 1d , "Whole dB" } , { 2d , "0.5 dB" };
 #END_PARAMETER_PROPERTIES
+
+
 
 
 
@@ -79,73 +76,6 @@ QsysFader fader;
 integer currentVolume;
 signed_integer volDb;
 integer volDbSemephore;
-CMutex _volRampMutex;
-integer _volRampDirection;
-
-function VolumeRepeat()
-{
-	if(_volRampDirection = 0)
-	{
-		return;
-	}
-	else{
-		if(_volRampDirection = 1)
-		{
-			if(currentVolume <= 65535 - VolumeStep)
-			fader.Volume(currentVolume + VolumeStep);
-			else if(_volRampDirection = 1 && currentVolume > 65535 - VolumeStep)
-			fader.Volume(65535);
-		}
-		else if(_volRampDirection = 2)
-		{
-			if(currentVolume >= 0 + VolumeStep)
-			fader.Volume(currentVolume - VolumeStep);
-			else if(currentVolume < 0 + VolumeStep)
-			fader.Volume(0);
-		}
-		
-		if(_volRampDirection > 0)
-		{
-			wait(VolumeRepeatTime, vRepeat)
-			{
-				VolumeRepeat();
-			}
-		}
-	}
-}
-
-function VolumeSet()
-{
-	if(_volRampDirection = 0)
-	{
-		return;
-	}
-	else 
-	{
-		if(_volRampDirection = 1)
-		{
-			if(currentVolume <= 65535 - VolumeStep)
-			fader.Volume(currentVolume + VolumeStep);
-			else if(currentVolume > 65535 - VolumeStep)
-			fader.Volume(65535);
-		}
-		else if(_volRampDirection = 2)
-		{
-			if(currentVolume >= 0 + VolumeStep)
-			fader.Volume(currentVolume - VolumeStep);
-			else if(currentVolume < 0 + VolumeStep)
-			fader.Volume(0);
-		}
-		
-		if(_volRampDirection > 0)
-		{
-			wait(VolumeHoldTillRepeatTime, vHold)
-			{
-				VolumeRepeat();
-			}
-		}
-	}
-}
 
 Push MuteOn
 {
@@ -169,38 +99,24 @@ Push MuteToggle
 	}
 }
 
-Push VolumeUp
+Push VolUp
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 1;
-	VolumeSet();
-	_volRampMutex.ReleaseMutex();
+	fader.StepperIncrease(true);
 }
 
-Release VolumeUp
+Release VolUp
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 0;
-	CancelWait(vHold);
-	CancelWait(vRepeat);
-	_volRampMutex.ReleaseMutex();
+	fader.StepperIncrease(false);
 }
 
-Push VolumeDown
+Push VolDn
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 2;
-	VolumeSet();
-	_volRampMutex.ReleaseMutex();
+	fader.StepperDecrease(true);
 }
 
-Release VolumeDown
+Release VolDn
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 0;
-	CancelWait(vHold);
-	CancelWait(vRepeat);
-	_volRampMutex.ReleaseMutex();
+	fader.StepperDecrease(false);
 }
 
 Threadsafe Change Volume
@@ -221,33 +137,33 @@ Threadsafe Change Volume
 	}
 }
 
-Change VolumeDB
-{
-	signed_integer x;
-	volDb = VolumeDB;
+// Change VolumeDB
+// {
+// 	signed_integer x;
+// 	volDb = VolumeDB;
 	
-	if(volDbSemephore)
-	{
-		volDbSemephore = false;
-		if(volDB = 0)
-		{
-			x = volDb;
-			fader.Decibels(x);
-		}
-		while(x != volDb)
-		{
-			x = volDb;
-			fader.Decibels(x);
-		}
+// 	if(volDbSemephore)
+// 	{
+// 		volDbSemephore = false;
+// 		if(volDB = 0)
+// 		{
+// 			x = volDb;
+// 			fader.Decibels(x);
+// 		}
+// 		while(x != volDb)
+// 		{
+// 			x = volDb;
+// 			fader.Decibels(x);
+// 		}
 		
-		volDbSemephore = true;
-	}
-}
+// 		volDbSemephore = true;
+// 	}
+// }
 
 Callback Function onVolumeChange(string cName, integer value)
 {
 	currentVolume = value;
-	VolumePrecentage = currentVolume;
+	FB_Volume = currentVolume;
 }
 
 Callback Function onMuteChange(string cName, integer value)
@@ -259,13 +175,13 @@ Callback Function onMuteChange(string cName, integer value)
 callback function onGainStringChange(string cName, string value)
 {
 	// Raw Q-SYS gain string remains available via the original delegate.
-	// This module now uses the formatted callback for VolumeValue.
+	// This module now uses the formatted callback for FB_Volume_dB.
 
 }
 
 callback function onFormattedGainStringChange(string cName, string value)
 {
-	VolumeValue = value;
+	FB_Volume_dB = value;
 }
 
 Function Main()
@@ -278,5 +194,4 @@ Function Main()
 	fader.Initialize(CoreID, ComponentName);                                  
 	
 	volDbSemephore = true;
-	_volRampDirection = 0;
 }

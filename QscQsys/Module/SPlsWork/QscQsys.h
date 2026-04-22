@@ -51,8 +51,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -67,8 +67,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -83,8 +83,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -99,8 +99,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -115,8 +115,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -133,8 +133,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -151,8 +151,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -167,8 +167,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -183,8 +183,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -201,8 +201,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -219,8 +219,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -235,8 +235,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -252,8 +252,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -269,8 +269,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         static STRING jsonrpc[];
@@ -286,8 +286,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -302,8 +302,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -321,8 +321,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         STRING ID[];
@@ -338,8 +338,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         STRING ID[];
@@ -355,8 +355,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         STRING ID[];
@@ -372,8 +372,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -389,8 +389,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -406,8 +406,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -424,8 +424,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -441,8 +441,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         STRING ID[];
@@ -458,8 +458,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -477,8 +477,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         STRING ID[];
@@ -494,8 +494,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -511,8 +511,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -529,8 +529,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -548,8 +548,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -565,8 +565,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -583,8 +583,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -604,8 +604,8 @@ namespace QscQsys;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -622,8 +622,8 @@ namespace QscQsys;
         // class functions
         FUNCTION Initialize ( STRING coreId , STRING name );
         FUNCTION SetCrossPointMute ( STRING inputs , STRING outputs , INTEGER value );
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -653,8 +653,8 @@ namespace QscQsys;
         FUNCTION Initialize ( STRING id , STRING primaryHost , STRING backupHost , INTEGER port , STRING username , STRING password , INTEGER useExternalConnection );
         FUNCTION NewExternalResponse ( STRING response );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -711,8 +711,8 @@ namespace QscQsys.Utils;
         static STRING_FUNCTION GetHoldTimeControlName ();
         static STRING_FUNCTION GetInfiniteHoldControlName ();
         static STRING_FUNCTION GetControlNameForPtzType ( PtzTypes type );
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -727,8 +727,8 @@ namespace QscQsys.Utils;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -759,8 +759,8 @@ namespace QscQsys.NamedControls;
         FUNCTION SetString ( STRING value );
         FUNCTION SelectListItem ( SIGNED_LONG_INTEGER index );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -808,8 +808,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION SetMute ( INTEGER value );
         FUNCTION SetGain ( INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -837,8 +837,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION SetMute ( INTEGER value );
         FUNCTION SetGain ( INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -864,8 +864,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION Initialize ( STRING coreId , STRING componentName , SIGNED_LONG_INTEGER output );
         FUNCTION InputSelect ( SIGNED_LONG_INTEGER input );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -903,6 +903,17 @@ namespace QscQsys.NamedComponents;
         // class events
 
         // class functions
+        FUNCTION StopPanLeftTiltUp ();
+        FUNCTION PanLeftTiltDown ();
+        FUNCTION StopPanLeftTiltDown ();
+        FUNCTION PanRightTiltUp ();
+        FUNCTION StopPanRightTiltUp ();
+        FUNCTION PanRightTiltDown ();
+        FUNCTION StopPanRightTiltDown ();
+        FUNCTION ZoomIn ();
+        FUNCTION StopZoomIn ();
+        FUNCTION ZoomOut ();
+        FUNCTION StopZoomOut ();
         FUNCTION Initialize ( STRING coreId , STRING componentName );
         FUNCTION StartPTZ ( PtzTypes type );
         FUNCTION StopPTZ ( PtzTypes type );
@@ -937,20 +948,9 @@ namespace QscQsys.NamedComponents;
         FUNCTION PanRight ();
         FUNCTION StopPanRight ();
         FUNCTION PanLeftTiltUp ();
-        FUNCTION StopPanLeftTiltUp ();
-        FUNCTION PanLeftTiltDown ();
-        FUNCTION StopPanLeftTiltDown ();
-        FUNCTION PanRightTiltUp ();
-        FUNCTION StopPanRightTiltUp ();
-        FUNCTION PanRightTiltDown ();
-        FUNCTION StopPanRightTiltDown ();
-        FUNCTION ZoomIn ();
-        FUNCTION StopZoomIn ();
-        FUNCTION ZoomOut ();
-        FUNCTION StopZoomOut ();
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -999,8 +999,8 @@ namespace QscQsys.NamedComponents;
 
         // class functions
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1024,8 +1024,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION SetCrossPointMute ( INTEGER value );
         FUNCTION SetCrossPointGain ( INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1051,8 +1051,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION Initialize ( STRING coreId , STRING componentName , INTEGER inputCount , INTEGER output );
         FUNCTION SetCrossPointMute ( INTEGER input , INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1074,8 +1074,8 @@ namespace QscQsys.NamedComponents;
         // class functions
         FUNCTION Initialize ( STRING coreId , STRING componentName , SIGNED_LONG_INTEGER meterIndex );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1099,8 +1099,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION Initialize ( STRING coreId , STRING componentName );
         FUNCTION ChangeInput ( SIGNED_LONG_INTEGER source );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1145,8 +1145,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION DndToggle ();
         FUNCTION SelectRecentCall ( SIGNED_LONG_INTEGER index );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1189,8 +1189,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION Decibels ( SIGNED_INTEGER value );
         FUNCTION Mute ( INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         static INTEGER GainStringRoundingRaw;
@@ -1224,8 +1224,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION Initialize ( STRING coreId , STRING componentName , SIGNED_LONG_INTEGER rooms , SIGNED_LONG_INTEGER walls );
         FUNCTION SetWall ( INTEGER wall , INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1253,8 +1253,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION InputSelect ( SIGNED_LONG_INTEGER input );
         FUNCTION OutputMute ( INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1290,8 +1290,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION HoldTimeDecrement ();
         FUNCTION InfiniteHold ( INTEGER value );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1323,8 +1323,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION LoadSnapshot ( INTEGER number );
         FUNCTION SaveSnapshot ( INTEGER number );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1369,8 +1369,8 @@ namespace QscQsys.NamedComponents;
         FUNCTION DndToggle ();
         FUNCTION SelectRecentCall ( SIGNED_LONG_INTEGER index );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1427,8 +1427,8 @@ namespace QscQsys.NamedComponents.GenericComponentControl;
         // class functions
         FUNCTION Initialize ( STRING coreId , STRING componentName , STRING controlName );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1452,8 +1452,8 @@ namespace QscQsys.NamedComponents.GenericComponentControl;
         FUNCTION SetBoolean ( INTEGER value );
         FUNCTION Initialize ( STRING coreId , STRING componentName , STRING controlName );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1480,8 +1480,8 @@ namespace QscQsys.NamedComponents.GenericComponentControl;
         FUNCTION SetSignedInteger ( SIGNED_LONG_INTEGER value , INTEGER scaled );
         FUNCTION Initialize ( STRING coreId , STRING componentName , STRING controlName );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1508,8 +1508,8 @@ namespace QscQsys.NamedComponents.GenericComponentControl;
         FUNCTION SelectListItem ( SIGNED_LONG_INTEGER index );
         FUNCTION Initialize ( STRING coreId , STRING componentName , STRING controlName );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1535,8 +1535,8 @@ namespace QscQsys.NamedComponents.GenericComponentControl;
         FUNCTION SetString ( STRING value );
         FUNCTION Initialize ( STRING coreId , STRING componentName , STRING controlName );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1560,8 +1560,8 @@ namespace QscQsys.NamedComponents.GenericComponentControl;
         FUNCTION Initialize ( STRING coreId , STRING componentName , STRING controlName );
         FUNCTION Trigger ();
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1597,8 +1597,8 @@ namespace QscQsys.ModuleFramework.Events;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1614,8 +1614,8 @@ namespace QscQsys.ModuleFramework.Events;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1631,8 +1631,8 @@ namespace QscQsys.ModuleFramework.Events;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1658,8 +1658,8 @@ namespace QscQsys.Intermediaries;
         // class functions
         FUNCTION SendChangeStringValue ( STRING value );
         FUNCTION SetSubscribe ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1680,8 +1680,8 @@ namespace QscQsys.Intermediaries;
         EventHandler OnComponentSubscribeChanged ( NamedComponent sender, ComponentControlSubscribeEventArgs e );
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1702,8 +1702,8 @@ namespace QscQsys.Intermediaries;
         // class functions
         FUNCTION SendChangeStringValue ( STRING value );
         FUNCTION SetSubscribe ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1726,8 +1726,8 @@ namespace QscQsys.Intermediaries;
         // class functions
         FUNCTION SendChangeStringValue ( STRING value );
         FUNCTION SetSubscribe ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1750,8 +1750,8 @@ namespace QscQsys.Communications;
 
         // class functions
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1769,8 +1769,8 @@ namespace QscQsys.Communications;
 
         // class functions
         static STRING_FUNCTION ReplaceHex ( STRING source );
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1798,8 +1798,8 @@ namespace QscQsys.Communications.Sockets;
         FUNCTION Disconnect ();
         FUNCTION SendCommand ( STRING command );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1819,8 +1819,8 @@ namespace QscQsys.Communications.Sockets;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1836,8 +1836,8 @@ namespace QscQsys.Communications.Sockets;
         // class events
 
         // class functions
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;
@@ -1861,8 +1861,8 @@ namespace QscQsys.Communications.Sockets;
         FUNCTION Disconnect ();
         FUNCTION SendCommand ( STRING command );
         FUNCTION Dispose ();
-        STRING_FUNCTION ToString ();
         SIGNED_LONG_INTEGER_FUNCTION GetHashCode ();
+        STRING_FUNCTION ToString ();
 
         // class variables
         INTEGER __class_id__;

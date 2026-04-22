@@ -1,0 +1,92 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Matrix-Mixer-Output-All-Crosspoints_V3-00_3-Series.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Matrix-Mixer-Output-All-Crosspoints_V3-00_3-Series"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3_3-Series"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Matrix-Mixer-Output-All-Crosspoints_V3-00_3-Series
+Programierer    :   pawy
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Matrix Mixer Output All Crosspoints.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+#HELP_END
+
+#DEFINE_CONSTANT INPUTS 128
+
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3_3-Series"
+
+Digital_Input _skip_,_skip_,_skip_,_skip_,MuteOn[INPUTS], _skip_, MuteOff[INPUTS, INPUTS];
+Digital_Output _skip_,_skip_,_skip_,_skip_,MuteIsOn[INPUTS, INPUTS];
+
+QsysMatrixMixerOutputAllCrosspoints mixer;
+
+String_Parameter CoreID[100], ComponentName[100];
+Integer_Parameter InputCount, Output;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES InputCount
+   propValidUnits = unitDecimal|unitHex;
+   propDefaultUnit = unitDecimal;
+   propBounds = 1d, INPUTS d;
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES Output
+   propValidUnits = unitDecimal|unitHex;
+   propDefaultUnit = unitDecimal;
+#END_PARAMETER_PROPERTIES
+
+
+
+
+
+
+
+
+PUSH MuteOn
+{
+    integer i;
+    i = GetLastModifiedArrayIndex();
+    mixer.SetCrossPointMute(i, 1);
+}
+
+PUSH MuteOff
+{
+    integer i;
+    i = GetLastModifiedArrayIndex();
+    mixer.SetCrossPointMute(i, 0);
+}
+
+Callback Function onCrossPointMuteChange(string cName, integer i, integer value)
+{
+    MuteIsOn[i] = value;
+}
+
+Function Main()
+{      
+    RegisterDelegate(mixer, newCrossPointMuteChange, onCrossPointMuteChange);
+    mixer.Initialize(CoreID, ComponentName, InputCount, Output);            
+}

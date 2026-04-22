@@ -1,11 +1,6 @@
 param(
-    [ValidateSet("Debug", "Release")]
-    [string]$Configuration = "Release",
-
     [ValidateSet("Build", "Rebuild", "Clean")]
     [string]$Target = "Build",
-
-    [string]$AssemblyName = "BT_QSC_V3",
 
     [switch]$PublishToSimpl
 )
@@ -13,6 +8,9 @@ param(
 $ErrorActionPreference = "Stop"
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$Configuration = "Release"
+$AssemblyName = "BT_QSC_V3"
 
 function Sync-BuiltAssembly {
     param(
@@ -62,7 +60,6 @@ function Sync-OptionalArtifact {
 function Sync-AssemblyXmlArtifacts {
     param(
         [string]$ScriptRoot,
-        [string]$AssemblyName,
         [string]$OutputDllPath,
         [string]$DestinationDirectory
     )
@@ -71,9 +68,7 @@ function Sync-AssemblyXmlArtifacts {
         New-Item -ItemType Directory -Path $DestinationDirectory | Out-Null
     }
 
-    Sync-BuiltAssembly -SourceDllPath $OutputDllPath -DestinationDirectory $DestinationDirectory -DestinationFileName "$AssemblyName.dll"
-
-    $xmlSourcePath = Get-AssemblyXmlSource -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
+    $xmlSourcePath = Get-AssemblyXmlSource -OutputDllPath $OutputDllPath
     if (Test-Path $xmlSourcePath) {
         Sync-OptionalArtifact -SourcePath $xmlSourcePath -DestinationDirectory $DestinationDirectory -DestinationFileName "$AssemblyName.xml"
     }
@@ -263,28 +258,8 @@ function New-AssemblyXmlDoc {
 
 function Get-AssemblyXmlSource {
     param(
-        [string]$ScriptRoot,
-        [string]$AssemblyName,
         [string]$OutputDllPath
     )
-
-    if ($AssemblyName -eq "BT_QSC_V3") {
-        $generatedXmlPath = Join-Path ([System.IO.Path]::GetTempPath()) ("$AssemblyName-" + [guid]::NewGuid().ToString("N") + ".xml")
-        New-AssemblyXmlDoc -AssemblyPath $OutputDllPath -XmlPath $generatedXmlPath -AssemblyDisplayName "QscQsys"
-        return $generatedXmlPath
-    }
-
-    $candidatePaths = @(
-        [System.IO.Path]::ChangeExtension($OutputDllPath, ".xml"),
-        (Join-Path $ScriptRoot "BT_Modules\$AssemblyName.xml"),
-        (Join-Path $ScriptRoot "Module\SPlsWork\QscQsys.xml")
-    ) | Select-Object -Unique
-
-    foreach ($candidatePath in $candidatePaths) {
-        if (Test-Path $candidatePath) {
-            return $candidatePath
-        }
-    }
 
     $generatedXmlPath = Join-Path ([System.IO.Path]::GetTempPath()) ("$AssemblyName-" + [guid]::NewGuid().ToString("N") + ".xml")
     New-AssemblyXmlDoc -AssemblyPath $OutputDllPath -XmlPath $generatedXmlPath -AssemblyDisplayName "QscQsys"
@@ -294,13 +269,8 @@ function Get-AssemblyXmlSource {
 function Stage-BtQscV3Output {
     param(
         [string]$ScriptRoot,
-        [string]$AssemblyName,
         [string]$OutputDllPath
     )
-
-    if ($AssemblyName -ne "BT_QSC_V3") {
-        return
-    }
 
     $stageDir = Join-Path $ScriptRoot "BT_Modules\BT_QSC_V3_Output"
     if (-not (Test-Path $stageDir)) {
@@ -309,7 +279,7 @@ function Stage-BtQscV3Output {
 
     Sync-BuiltAssembly -SourceDllPath $OutputDllPath -DestinationDirectory $stageDir -DestinationFileName "$AssemblyName.dll"
 
-    $xmlSourcePath = Get-AssemblyXmlSource -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
+    $xmlSourcePath = Get-AssemblyXmlSource -OutputDllPath $OutputDllPath
 
     $optionalArtifacts = @(
         @{ Source = (Join-Path $ScriptRoot "BT_Modules\$AssemblyName.h"); FileName = "$AssemblyName.h" },
@@ -374,11 +344,10 @@ function Update-CompiledZipRuntimeDependency {
 function Update-BtRuntimeDeployArtifacts {
     param(
         [string]$ScriptRoot,
-        [string]$AssemblyName,
         [string]$OutputDllPath
     )
 
-    if ($AssemblyName -ne "BT_QSC_V3" -or -not (Test-Path $OutputDllPath)) {
+    if (-not (Test-Path $OutputDllPath)) {
         return
     }
 
@@ -461,87 +430,21 @@ function Ensure-BtQscV3Clz {
     return $null
 }
 
-function Update-QscQsysClz {
+function Convert-ClzToAssembly {
     param(
+        [string]$SourceClzPath,
+        [string]$DestinationClzPath,
         [string]$ScriptRoot,
         [string]$AssemblyName,
         [string]$OutputDllPath
     )
 
-    if ($AssemblyName -ne "QscQsys") {
-        return
-    }
-
-    $clzPaths = @(
-        (Join-Path $ScriptRoot "SIMPL\QscQsys.clz"),
-        (Join-Path $ScriptRoot "Module\QscQsys.clz")
-    ) | Select-Object -Unique
-
-    $xmlSourcePath = Get-AssemblyXmlSource -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
-
-    foreach ($clzPath in $clzPaths) {
-        if (-not (Test-Path $clzPath)) {
-            continue
-        }
-
-        $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("qscqsys_clz_" + [guid]::NewGuid().ToString("N"))
-        $tempClzPath = Join-Path ([System.IO.Path]::GetTempPath()) ("qscqsys_clz_source_" + [guid]::NewGuid().ToString("N") + ".clz")
-        New-Item -ItemType Directory -Path $tempDir | Out-Null
-
-        try {
-            Copy-Item $clzPath $tempClzPath -Force
-            [System.IO.Compression.ZipFile]::ExtractToDirectory($tempClzPath, $tempDir)
-
-            Copy-Item $OutputDllPath (Join-Path $tempDir "QscQsys.dll") -Force
-
-            if (Test-Path $xmlSourcePath) {
-                Copy-Item $xmlSourcePath (Join-Path $tempDir "QscQsys.xml") -Force
-            }
-
-            Remove-Item $clzPath -Force
-            [System.IO.Compression.ZipFile]::CreateFromDirectory($tempDir, $clzPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
-            Write-Host "Updated CLZ main assembly: $clzPath"
-        }
-        finally {
-            if (Test-Path $tempDir) {
-                Remove-Item $tempDir -Recurse -Force
-            }
-
-            if (Test-Path $tempClzPath) {
-                Remove-Item $tempClzPath -Force
-            }
-        }
-    }
-}
-
-function Update-BtQscV3Clz {
-    param(
-        [string]$ScriptRoot,
-        [string]$AssemblyName,
-        [string]$OutputDllPath
-    )
-
-    if ($AssemblyName -ne "BT_QSC_V3") {
-        return
-    }
-
-    $clzPath = Ensure-BtQscV3Clz -ScriptRoot $ScriptRoot
-    if (-not $clzPath -or -not (Test-Path $clzPath)) {
-        Write-Warning "BT_QSC_V3.clz nicht gefunden: $clzPath"
-        return
-    }
-
-    $backupPath = "$clzPath.bak"
-    if (-not (Test-Path $backupPath)) {
-        Copy-Item $clzPath $backupPath -Force
-    }
-
-    $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("btqscv3_clz_" + [guid]::NewGuid().ToString("N"))
-    $tempClzPath = Join-Path ([System.IO.Path]::GetTempPath()) ("btqscv3_clz_source_" + [guid]::NewGuid().ToString("N") + ".clz")
+    $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("clz_convert_" + [guid]::NewGuid().ToString("N"))
+    $tempClzPath = Join-Path ([System.IO.Path]::GetTempPath()) ("clz_source_" + [guid]::NewGuid().ToString("N") + ".clz")
     New-Item -ItemType Directory -Path $tempDir | Out-Null
 
     try {
-        Copy-Item $clzPath $tempClzPath -Force
+        Copy-Item $SourceClzPath $tempClzPath -Force
         [System.IO.Compression.ZipFile]::ExtractToDirectory($tempClzPath, $tempDir)
 
         $legacyDllPath = Join-Path $tempDir "QscQsys.dll"
@@ -556,13 +459,14 @@ function Update-BtQscV3Clz {
 
         Copy-Item $OutputDllPath (Join-Path $tempDir "$AssemblyName.dll") -Force
 
-        $xmlSourcePath = Get-AssemblyXmlSource -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
+        $xmlSourcePath = Get-AssemblyXmlSource -OutputDllPath $OutputDllPath
         if (Test-Path $xmlSourcePath) {
             Copy-Item $xmlSourcePath (Join-Path $tempDir "$AssemblyName.xml") -Force
         }
 
-        # Update manifest.info: replace filenames and MD5 hashes
         $manifestInfoPath = Join-Path $tempDir "manifest.info"
+        $oldDllHash = $null
+        $oldXmlHash = $null
         if (Test-Path $manifestInfoPath) {
             $manifestContent = [System.IO.File]::ReadAllText($manifestInfoPath)
 
@@ -587,7 +491,6 @@ function Update-BtQscV3Clz {
             Write-Host "Updated manifest.info"
         }
 
-        # Update manifest.ser: GZip-compressed JSON with same replacements
         $manifestSerPath = Join-Path $tempDir "manifest.ser"
         if (Test-Path $manifestSerPath) {
             $gzBytes = [System.IO.File]::ReadAllBytes($manifestSerPath)
@@ -618,7 +521,6 @@ function Update-BtQscV3Clz {
             Write-Host "Updated manifest.ser"
         }
 
-        # Rename QscQsys.config to BT_QSC_V3.config and update contents
         $oldConfigPath = Join-Path $tempDir "QscQsys.config"
         $newConfigPath = Join-Path $tempDir "$AssemblyName.config"
         if (Test-Path $oldConfigPath) {
@@ -631,9 +533,11 @@ function Update-BtQscV3Clz {
             Write-Host "Renamed and updated config: $AssemblyName.config"
         }
 
-        Remove-Item $clzPath -Force
-        [System.IO.Compression.ZipFile]::CreateFromDirectory($tempDir, $clzPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
-        Write-Host "Updated CLZ main assembly: $clzPath"
+        if (Test-Path $DestinationClzPath) {
+            Remove-Item $DestinationClzPath -Force
+        }
+        [System.IO.Compression.ZipFile]::CreateFromDirectory($tempDir, $DestinationClzPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+        Write-Host "Created CLZ: $DestinationClzPath"
     }
     finally {
         if (Test-Path $tempDir) {
@@ -644,6 +548,26 @@ function Update-BtQscV3Clz {
             Remove-Item $tempClzPath -Force
         }
     }
+}
+
+function Update-BtQscV3Clz {
+    param(
+        [string]$ScriptRoot,
+        [string]$OutputDllPath
+    )
+
+    $clzPath = Ensure-BtQscV3Clz -ScriptRoot $ScriptRoot
+    if (-not $clzPath -or -not (Test-Path $clzPath)) {
+        Write-Warning "BT_QSC_V3.clz nicht gefunden: $clzPath"
+        return
+    }
+
+    $backupPath = "$clzPath.bak"
+    if (-not (Test-Path $backupPath)) {
+        Copy-Item $clzPath $backupPath -Force
+    }
+
+    Convert-ClzToAssembly -SourceClzPath $clzPath -DestinationClzPath $clzPath -ScriptRoot $ScriptRoot -AssemblyName $AssemblyName -OutputDllPath $OutputDllPath
 }
 
 function Get-MSBuildPath {
@@ -704,25 +628,19 @@ $outputDllPath = Join-Path $scriptRoot "QscQsys\bin\$Configuration\$AssemblyName
 
 if ($Target -ne "Clean") {
     $syncTargets = @(
-        @{ Directory = (Join-Path $scriptRoot "Module\SPlsWork"); FileName = "$AssemblyName.dll" }
+        @{ Directory = (Join-Path $scriptRoot "Module\SPlsWork"); FileName = "$AssemblyName.dll" },
+        @{ Directory = (Join-Path $scriptRoot "BT_Modules"); FileName = "$AssemblyName.dll" }
     )
-
-    if ($AssemblyName -eq "BT_QSC_V3") {
-        $syncTargets += @{ Directory = (Join-Path $scriptRoot "BT_Modules"); FileName = "$AssemblyName.dll" }
-    }
 
     foreach ($targetInfo in $syncTargets) {
         Sync-BuiltAssembly -SourceDllPath $outputDllPath -DestinationDirectory $targetInfo.Directory -DestinationFileName $targetInfo.FileName
     }
 
-    if ($AssemblyName -eq "BT_QSC_V3") {
-        Sync-AssemblyXmlArtifacts -ScriptRoot $scriptRoot -AssemblyName $AssemblyName -OutputDllPath $outputDllPath -DestinationDirectory (Join-Path $scriptRoot "BT_Modules")
-    }
+    Sync-AssemblyXmlArtifacts -ScriptRoot $scriptRoot -OutputDllPath $outputDllPath -DestinationDirectory (Join-Path $scriptRoot "BT_Modules")
 
-    Update-BtQscV3Clz -ScriptRoot $scriptRoot -AssemblyName $AssemblyName -OutputDllPath $outputDllPath
-    Update-QscQsysClz -ScriptRoot $scriptRoot -AssemblyName $AssemblyName -OutputDllPath $outputDllPath
-    Stage-BtQscV3Output -ScriptRoot $scriptRoot -AssemblyName $AssemblyName -OutputDllPath $outputDllPath
-    Update-BtRuntimeDeployArtifacts -ScriptRoot $scriptRoot -AssemblyName $AssemblyName -OutputDllPath $outputDllPath
+    Update-BtQscV3Clz -ScriptRoot $scriptRoot -OutputDllPath $outputDllPath
+    Stage-BtQscV3Output -ScriptRoot $scriptRoot -OutputDllPath $outputDllPath
+    Update-BtRuntimeDeployArtifacts -ScriptRoot $scriptRoot -OutputDllPath $outputDllPath
 }
 
 if ($PublishToSimpl -and $Target -ne "Clean") {
