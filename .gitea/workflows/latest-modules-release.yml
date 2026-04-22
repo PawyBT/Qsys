@@ -36,9 +36,9 @@ jobs:
       - name: Publish/refresh latest release assets on Gitea
         env:
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-          GITEA_API_BASE: ${{ gitea.server_url }}/api/v1
-          GITEA_REPOSITORY: ${{ gitea.repository }}
-          GITEA_SHA: ${{ gitea.sha }}
+          GITEA_API_BASE: ${{ github.server_url }}/api/v1
+          GITEA_REPOSITORY: ${{ github.repository }}
+          GITEA_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
 
@@ -75,7 +75,7 @@ PY
 
           # Delete existing release so assets are always clean and current.
           if [ -n "${release_id}" ]; then
-            curl -sS -X DELETE \
+            curl -fsS -X DELETE \
               -H "Authorization: token ${GITEA_TOKEN}" \
               "${API_URL}/releases/${release_id}"
           fi
@@ -85,7 +85,7 @@ PY
 EOF
 )
 
-          created_json=$(curl -sS -X POST \
+          created_json=$(curl -fsS -X POST \
             -H "Authorization: token ${GITEA_TOKEN}" \
             -H "Content-Type: application/json" \
             -d "${create_payload}" \
@@ -102,7 +102,7 @@ PY
 
           for file in dist/BT_Modules_latest.zip dist/BT_Modules_3-Series_latest.zip; do
             name=$(basename "$file")
-            curl -sS -X POST \
+            curl -fsS -X POST \
               -H "Authorization: token ${GITEA_TOKEN}" \
               -H "Content-Type: application/zip" \
               --data-binary "@${file}" \
