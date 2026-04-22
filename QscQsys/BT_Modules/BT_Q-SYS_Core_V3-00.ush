@@ -11,8 +11,10 @@
 [END]
 [BEGIN]
   ObjTp=Hd
+  IncludePath1=.
+  IncludePath2=..\\SIMPL
   Cmn1=BT_Q-SYS_Core_V3-00\\Programmierer: pawy / stwu\\\\Versionsdokumentation:
-  Cmn2=\\\\V3-00 / 07.04.2026\\-uebernommen aus "Qsys Core.usp"\\-BT-Formatierung||1
+  Cmn2=\\\\V3-00 / 15.04.2026\\-uebernommen aus "Qsys Core.usp"\\-BT-Formatierung||1
   Cmn3=und kompatible Parameter-Properties aus "BT_Q-SYS_Core_V1-00.usp"||1
   Cmn4=uebernommen\\
 [END]
@@ -151,8 +153,7 @@
   ObjTp=Dp
   H=12
   Tp=1
-  HD=True
-  DV=192.168.11.121
+  HD=False
   NoS=False
   VVS=0
 [END]
@@ -160,8 +161,7 @@
   ObjTp=Dp
   H=13
   Tp=1
-  HD=True
-  DV=''''
+  HD=False
   NoS=False
   VVS=0
 [END]
@@ -169,8 +169,7 @@
   ObjTp=Dp
   H=14
   Tp=1
-  HD=True
-  DV=1710d
+  HD=False
   Sgn=0
   Lng=False
   NF=63
@@ -182,8 +181,7 @@
   ObjTp=Dp
   H=15
   Tp=1
-  HD=True
-  DV=admin
+  HD=False
   NoS=False
   VVS=0
 [END]
@@ -191,8 +189,7 @@
   ObjTp=Dp
   H=16
   Tp=1
-  HD=True
-  DV=Bildundton6023!
+  HD=False
   NoS=False
   VVS=0
 [END]
@@ -204,8 +201,4 @@
   DV=av-dsp01
   NoS=False
   VVS=0
-[END]
-[BEGIN]
-ObjTp=Status
-HeaderCompatible=False
 [END]

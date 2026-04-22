@@ -12,6 +12,10 @@ namespace QscQsys.Utils
         private const string HOLD_TIME = "hold_time";
         private const string INFINITE_HOLD = "infinite_hold";
         private const string SIGNAL_PRESENCE = "signal_presence";
+        private const string STEPPER_INCREASE = "stepper.increase";
+        private const string STEPPER_DECREASE = "stepper.decrease";
+        private const string STEPPER_HOLD_OFF = "stepper.hold.off";
+        private const string STEPPER_TIME = "stepper.time";
 
         private const string MATRIX_MIXER_CONTROL_NAME_FORMAT = "input_{0}_output_{1}_{2}";
         private const string MATRIX_MIXER_INPUT_NAME_FORMAT = "input_{0}_{1}";
@@ -108,6 +112,26 @@ namespace QscQsys.Utils
         public static string GetGainControlName()
         {
             return GAIN;
+        }
+
+        public static string GetStepperIncreaseControlName()
+        {
+            return STEPPER_INCREASE;
+        }
+
+        public static string GetStepperDecreaseControlName()
+        {
+            return STEPPER_DECREASE;
+        }
+
+        public static string GetStepperHoldOffControlName()
+        {
+            return STEPPER_HOLD_OFF;
+        }
+
+        public static string GetStepperTimeControlName()
+        {
+            return STEPPER_TIME;
         }
 
         public static string GetThresholdControlName()

@@ -1,0 +1,84 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-ListBox-Component-Control_V3-00_3-Series.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-ListBox-Component-Control_V3-00_3-Series"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3_3-Series"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-ListBox-Component-Control_V3-00_3-Series
+Programierer    :   pawy
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Generic ListBox Component Control.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3_3-Series"
+
+analog_input SelectItem;
+
+analog_output SelectedItem, ItemsCount;
+
+string_output SelectedItemName, ItemsXSig;
+
+string_parameter  _skip_, _skip_, _skip_, _skip_, CoreID[100], ComponentName[100], ComponentControlName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+
+
+
+ListGenericComponentControl listControl;
+
+change SelectItem
+{
+    integer x;
+
+	if(SelectItem > 0)
+	{
+        x = SelectItem - 1;
+		listControl.SelectListItem(x);
+	}
+}
+
+
+callback function NewListChange(string cName, integer cnt, string xsig)
+{
+    ItemsCount = cnt;
+	ItemsXSig = xsig;
+}
+
+callback function NewListSelectedItemChange(integer index, string name)
+{
+	SelectedItem = index;
+	SelectedItemName = name;
+}
+
+function Main()
+{
+	RegisterDelegate(listControl, newNamedControlListChange, NewListChange);
+	RegisterDelegate(listControl, newNameControlListSelectedItemChange, NewListSelectedItemChange);
+	listControl.Initialize(CoreID, ComponentName, ComponentControlName);
+}

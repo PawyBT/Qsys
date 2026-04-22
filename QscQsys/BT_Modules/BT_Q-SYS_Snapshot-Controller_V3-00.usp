@@ -8,7 +8,7 @@ Erzeugt         :   07.04.2026
 Letztes Update  :   07.04.2026
 Version         :   3.0
 Def. Version    :   Ja
-Programierer    :   pawy / stwu
+Programierer    :   pawy
 Spezielles      :
 Memo            :
 */
@@ -17,11 +17,11 @@ Memo            :
   Compiler Directives
 ***************************************************************************************************/
   #SYMBOL_NAME "BT_Q-SYS_Snapshot-Controller_V3-00"  //Entspricht File-Name
-  #CATEGORY    "46" "Q-SYS"  // Custom
+  #CATEGORY    "46" "BT_Q-SYS_V3"  // Custom
 
 #HELP_BEGIN
 BT_Q-SYS_Snapshot-Controller_V3-00
-Programmierer: pawy / stwu
+Programierer    :   pawy
 
 Versionsdokumentation:
 

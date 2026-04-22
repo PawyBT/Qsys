@@ -1,0 +1,315 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Volume_Control_V3-00_3-Series.usp
+Erzeugt			:	11.01.2022
+Letztes Update  :   11.01.2022
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy / stwu
+Spezielles      :
+Memo            :                
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Volume_Control_V3-00_3-Series"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3_3-Series"  // Custom
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3_3-Series"
+
+#HELP_BEGIN
+BT_Q-SYS_Volume_Control_V3-00_3-Series
+Programmierer: pawy / stwu
+
+Verisonsdokumentation:
+
+V1-00 / 11.01.2022
+-initial release
+
+
+Beschreibung:
+Dieses Makro kann verwendet werden, um ein Gain zu steuern
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+INPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-MuteOn
+ Diskreter mute On Wert, Mute Button wird aktiv
+
+-MuteOff
+ Diskreter mute Off Wert, Mute Button wird inaktiv
+
+-MuteToggle
+ Mute On oder Mute off wird aktiv, je nach Wert 1 = On 0 = Off
+
+-VolumeUp
+ Volume Up wird getriggert
+
+-VolumeDown
+ Volume Down wird getriggert
+
+-Volume
+ Disktreter Analoger Volume Wert
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OUTPUTS:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-MuteIsOn
+ FB ob Mute On aktiv ist
+
+-MuteIsOff
+ FB ob Mute Off aktiv ist
+
+-FB_Volume_dB
+ FB aktueller Volume Wert
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PARAMETER:
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-CoreID
+ Name welcher im Core Makro hinterlegt wurde
+
+-ComponentName
+ Name des Components im QSC welcher angesteuert wird
+
+-VolumeStep
+ Schritte wie viel gerampt werden soll bei VolumeUp und VolumeDown
+
+-VolumeRepeatTime
+ Zeit von minimum DB auf maximum DB zu rampen
+
+#HELP_END
+
+/**************************************************************************************************
+  Logic
+***************************************************************************************************/
+
+Digital_Input MuteOn, MuteOff, MuteToggle, VolumeUp, VolumeDown;
+Analog_Input Volume, VolumeDB;
+
+Digital_Output MuteIsOn, MuteIsOff;
+String_Output _skip_, _skip_, FB_Volume_dB;
+Analog_Output FB_Volume;
+                                                    
+QsysFader fader;
+
+String_Parameter _skip_,_skip_,_skip_,_skip_,_skip_,_skip_,_skip_, CoreID[100], ComponentName[100];                                       
+
+Integer_Parameter VolumeStep, VolumeRepeatTime, VolumeHoldTillRepeatTime;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+    propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+    propDefaultValue = "room01-vol";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES VolumeStep
+    propDefaultValue = 6553d;
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES VolumeRepeatTime
+     propDefaultValue = 1s;
+#END_PARAMETER_PROPERTIES
+
+#DEFINE_CONSTANT true 1
+#DEFINE_CONSTANT false 0
+
+integer currentVolume;
+signed_integer volDb;
+integer volDbSemephore;
+CMutex _volRampMutex;
+integer _volRampDirection;
+
+
+function VolumeRepeat()
+{
+	if(_volRampDirection = 0)
+	{
+		return;
+	}
+	else{
+		if(_volRampDirection = 1)
+		{
+			if(currentVolume <= 65535 - VolumeStep)
+			fader.Volume(currentVolume + VolumeStep);
+			else if(_volRampDirection = 1 && currentVolume > 65535 - VolumeStep)
+			fader.Volume(65535);
+		}
+		else if(_volRampDirection = 2)
+		{
+			if(currentVolume >= 0 + VolumeStep)
+			fader.Volume(currentVolume - VolumeStep);
+			else if(currentVolume < 0 + VolumeStep)
+			fader.Volume(0);
+		}
+		
+		if(_volRampDirection > 0)
+		{
+			wait(VolumeRepeatTime, vRepeat)
+			{
+				VolumeRepeat();
+			}
+		}
+	}
+}
+
+function VolumeSet()
+{
+	if(_volRampDirection = 0)
+	{
+		return;
+	}
+	else 
+	{
+		if(_volRampDirection = 1)
+		{
+			if(currentVolume <= 65535 - VolumeStep)
+			fader.Volume(currentVolume + VolumeStep);
+			else if(currentVolume > 65535 - VolumeStep)
+			fader.Volume(65535);
+		}
+		else if(_volRampDirection = 2)
+		{
+			if(currentVolume >= 0 + VolumeStep)
+			fader.Volume(currentVolume - VolumeStep);
+			else if(currentVolume < 0 + VolumeStep)
+			fader.Volume(0);
+		}
+		
+		if(_volRampDirection > 0)
+		{
+			wait(VolumeHoldTillRepeatTime, vHold)
+			{
+				VolumeRepeat();
+			}
+		}
+	}
+}
+
+Push MuteOn
+{
+	fader.Mute(true);
+}
+
+Push MuteOff
+{
+	fader.Mute(false);
+}
+
+Push MuteToggle
+{
+	if(MuteIsOn)
+	{
+		fader.Mute(false);
+	}
+	else
+	{
+		fader.Mute(true);
+	}
+}
+
+Push VolumeUp
+{
+	_volRampMutex.WaitForMutex();
+	_volRampDirection = 1;
+	VolumeSet();
+	_volRampMutex.ReleaseMutex();
+}
+
+Release VolumeUp
+{
+	_volRampMutex.WaitForMutex();
+	_volRampDirection = 0;
+	CancelWait(vHold);
+	CancelWait(vRepeat);
+	_volRampMutex.ReleaseMutex();
+}
+
+Push VolumeDown
+{
+	_volRampMutex.WaitForMutex();
+	_volRampDirection = 2;
+	VolumeSet();
+	_volRampMutex.ReleaseMutex();
+}
+
+Release VolumeDown
+{
+	_volRampMutex.WaitForMutex();
+	_volRampDirection = 0;
+	CancelWait(vHold);
+	CancelWait(vRepeat);
+	_volRampMutex.ReleaseMutex();
+}
+
+Threadsafe Change Volume
+{
+	integer x;
+	
+	if(Volume = 0)
+	{
+		fader.Volume(0);
+	}
+	else 
+	{
+		While(x != Volume)
+		{
+			x = Volume;
+			fader.Volume(x);
+		}
+	}
+}
+
+Change VolumeDB
+{
+	signed_integer x;
+	volDb = VolumeDB;
+	
+	if(volDbSemephore)
+	{
+		volDbSemephore = false;
+		if(volDB = 0)
+		{
+			x = volDb;
+			fader.Decibels(x);
+		}
+		while(x != volDb)
+		{
+			x = volDb;
+			fader.Decibels(x);
+		}
+		
+		volDbSemephore = true;
+	}
+}
+
+Callback Function onVolumeChange(string cName, integer value)
+{
+	currentVolume = value;
+	FB_Volume = currentVolume;
+}
+
+Callback Function onMuteChange(string cName, integer value)
+{
+	MuteIsOn = value;
+	MuteIsOff = !value;
+}
+
+callback function onGainStringChange(string cName, string value)
+{
+	FB_Volume_dB = value;
+}
+
+Function Main()
+{              
+	RegisterDelegate(fader, newVolumeChange, onVolumeChange);
+	RegisterDelegate(fader, newMuteChange, onMuteChange); 
+	RegisterDelegate(fader, newGainStringChange, onGainStringChange);
+	fader.Initialize(CoreID, ComponentName);                                  
+	
+	volDbSemephore = true;
+	_volRampDirection = 0;
+}

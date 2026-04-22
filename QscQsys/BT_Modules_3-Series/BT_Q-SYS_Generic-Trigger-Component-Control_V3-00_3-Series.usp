@@ -1,0 +1,58 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Trigger-Component-Control_V3-00_3-Series.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   07.04.2026
+Version         :   3.0
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Trigger-Component-Control_V3-00_3-Series"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3_3-Series"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Trigger-Component-Control_V3-00_3-Series
+Programierer    :   pawy
+
+Versionsdokumentation:
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Generic Trigger Component Control.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3_3-Series"
+
+digital_input Trigger;
+
+string_parameter  _skip_, _skip_, _skip_, CoreID[100], ComponentName[100], ComponentControlName[100];
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+
+
+
+TriggerGenericComponentControl triggerControl;
+
+push Trigger
+{
+    triggerControl.Trigger();
+}
+
+function Main()
+{
+    triggerControl.Initialize(CoreID, ComponentName, ComponentControlName);
+}

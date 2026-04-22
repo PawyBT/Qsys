@@ -9,7 +9,7 @@
 
 
 
-Digital_Input MuteOn, MuteOff, MuteToggle, VolumeUp, VolumeDown;
+Digital_Input MuteOn, MuteOff, MuteToggle, VolUp, VolDn;
 Analog_Input Volume, VolumeDB;
 
 Digital_Output MuteIsOn, MuteIsOff;
@@ -18,11 +18,7 @@ Analog_Output VolumePrecentage;
 
 String_Parameter _skip_,_skip_,_skip_,_skip_,_skip_,_skip_, _skip_, CoreID[100], ComponentName[100];                                       
 
-Integer_Parameter VolumeStep, VolumeRepeatTime, VolumeHoldTillRepeatTime, GainDisplayRoundingMode;
-
-#BEGIN_PARAMETER_PROPERTIES VolumeRepeatTime
-propValidUnits = unitTime;
-#END_PARAMETER_PROPERTIES
+Integer_Parameter GainDisplayRoundingMode;
 
 #BEGIN_PARAMETER_PROPERTIES CoreID
 propValidUnits = unitString;
@@ -41,73 +37,6 @@ QsysFader fader;
 integer currentVolume;
 signed_integer volDb;
 integer volDbSemephore;
-CMutex _volRampMutex;
-integer _volRampDirection;
-
-function VolumeRepeat()
-{
-	if(_volRampDirection = 0)
-	{
-		return;
-	}
-	else{
-		if(_volRampDirection = 1)
-		{
-			if(currentVolume <= 65535 - VolumeStep)
-			fader.Volume(currentVolume + VolumeStep);
-			else if(_volRampDirection = 1 && currentVolume > 65535 - VolumeStep)
-			fader.Volume(65535);
-		}
-		else if(_volRampDirection = 2)
-		{
-			if(currentVolume >= 0 + VolumeStep)
-			fader.Volume(currentVolume - VolumeStep);
-			else if(currentVolume < 0 + VolumeStep)
-			fader.Volume(0);
-		}
-		
-		if(_volRampDirection > 0)
-		{
-			wait(VolumeRepeatTime, vRepeat)
-			{
-				VolumeRepeat();
-			}
-		}
-	}
-}
-
-function VolumeSet()
-{
-	if(_volRampDirection = 0)
-	{
-		return;
-	}
-	else 
-	{
-		if(_volRampDirection = 1)
-		{
-			if(currentVolume <= 65535 - VolumeStep)
-			fader.Volume(currentVolume + VolumeStep);
-			else if(currentVolume > 65535 - VolumeStep)
-			fader.Volume(65535);
-		}
-		else if(_volRampDirection = 2)
-		{
-			if(currentVolume >= 0 + VolumeStep)
-			fader.Volume(currentVolume - VolumeStep);
-			else if(currentVolume < 0 + VolumeStep)
-			fader.Volume(0);
-		}
-		
-		if(_volRampDirection > 0)
-		{
-			wait(VolumeHoldTillRepeatTime, vHold)
-			{
-				VolumeRepeat();
-			}
-		}
-	}
-}
 
 Push MuteOn
 {
@@ -131,38 +60,24 @@ Push MuteToggle
 	}
 }
 
-Push VolumeUp
+Push VolUp
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 1;
-	VolumeSet();
-	_volRampMutex.ReleaseMutex();
+	fader.StepperIncrease(true);
 }
 
-Release VolumeUp
+Release VolUp
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 0;
-	CancelWait(vHold);
-	CancelWait(vRepeat);
-	_volRampMutex.ReleaseMutex();
+	fader.StepperIncrease(false);
 }
 
-Push VolumeDown
+Push VolDn
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 2;
-	VolumeSet();
-	_volRampMutex.ReleaseMutex();
+	fader.StepperDecrease(true);
 }
 
-Release VolumeDown
+Release VolDn
 {
-	_volRampMutex.WaitForMutex();
-	_volRampDirection = 0;
-	CancelWait(vHold);
-	CancelWait(vRepeat);
-	_volRampMutex.ReleaseMutex();
+	fader.StepperDecrease(false);
 }
 
 Threadsafe Change Volume
@@ -240,5 +155,4 @@ Function Main()
 	fader.Initialize(CoreID, ComponentName);                                  
 	
 	volDbSemephore = true;
-	_volRampDirection = 0;
 }

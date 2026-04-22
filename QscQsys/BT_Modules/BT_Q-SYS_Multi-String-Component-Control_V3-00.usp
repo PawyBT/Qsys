@@ -17,7 +17,7 @@ Memo            :
   Compiler Directives
 ***************************************************************************************************/
   #SYMBOL_NAME "BT_Q-SYS_Multi-String-Component-Control_V3-00"
-  #CATEGORY    "46" "Q-SYS"  // Custom
+  #CATEGORY    "46" "BT_Q-SYS_V3"  // Custom
 
 #HELP_BEGIN
 BT_Q-SYS_Multi-String-Component-Control_V3-00
@@ -55,7 +55,7 @@ String_Input _skip_,_skip_,_skip_,_skip_,_skip_,SetStringValue[MAX_CONTROLS][255
 
 String_Output _skip_,_skip_,_skip_,_skip_,_skip_,StringValue[MAX_CONTROLS];
 
-String_Parameter CoreID[100], ComponentName[100], BaseControlName[100];
+String_Parameter CoreID[100], ComponentName[100], BaseControlName[100], DefaultDisplayName[100];
 Integer_Parameter NumberOfControls;
 
 #BEGIN_PARAMETER_PROPERTIES CoreID
@@ -66,7 +66,12 @@ Integer_Parameter NumberOfControls;
 #BEGIN_PARAMETER_PROPERTIES BaseControlName
    propValidUnits = unitString;
    propDefaultUnit = unitString;
-   propDefaultValue = "src";
+   propDefaultValue = "room01_source_name";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES DefaultDisplayName
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "Quelle";
 #END_PARAMETER_PROPERTIES
 #BEGIN_PARAMETER_PROPERTIES NumberOfControls
    propValidUnits = unitDecimal;
@@ -114,7 +119,7 @@ Function Main()
     // Defaults setzen bis echte Werte vom Q-SYS kommen
     For (i = 1 To NumberOfControls)
     {
-        MakeString(StringValue[i], "%s %d", BaseControlName, i);
+        MakeString(StringValue[i], "%s %d", DefaultDisplayName, i);
     }
 
     RegisterDelegate(multiControl, newIndexedStringChange, NewIndexedStringChange);
