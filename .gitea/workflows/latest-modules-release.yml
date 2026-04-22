@@ -55,7 +55,7 @@ jobs:
           # Fetch existing release by tag (if present).
           release_json=$(curl -sS -H "Authorization: token ${GITEA_TOKEN}" "${API_URL}/releases/tags/${TAG}" || true)
 
-            release_id=$(printf '%s' "$release_json" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
+          release_id=$(printf '%s' "$release_json" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
 
           # Delete existing release so assets are always clean and current.
           if [ -n "${release_id}" ]; then
@@ -64,10 +64,7 @@ jobs:
               "${API_URL}/releases/${release_id}"
           fi
 
-          create_payload=$(cat <<EOF
-{"tag_name":"${TAG}","target":"${GITEA_SHA}","name":"${RELEASE_NAME}","body":"${RELEASE_BODY}","draft":false,"prerelease":false}
-EOF
-)
+          create_payload="{\"tag_name\":\"${TAG}\",\"target\":\"${GITEA_SHA}\",\"name\":\"${RELEASE_NAME}\",\"body\":\"${RELEASE_BODY}\",\"draft\":false,\"prerelease\":false}"
 
           created_json=$(curl -fsS -X POST \
             -H "Authorization: token ${GITEA_TOKEN}" \
