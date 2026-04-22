@@ -1,0 +1,112 @@
+name: Publish Latest BT USP Modules
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  publish-latest-modules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate module directories
+        run: |
+          test -d QscQsys/BT_Modules
+          test -d QscQsys/BT_Modules_3-Series
+
+      - name: Build archives
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          cd QscQsys/BT_Modules
+          zip -r ../../dist/BT_Modules_latest.zip . -x "*.gitkeep"
+          cd ../../
+
+          cd QscQsys/BT_Modules_3-Series
+          zip -r ../../dist/BT_Modules_3-Series_latest.zip . -x "*.gitkeep"
+          cd ../../
+
+          ls -lh dist
+
+      - name: Publish/refresh latest release assets on Gitea
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          GITEA_API_BASE: ${{ gitea.server_url }}/api/v1
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_SHA: ${{ gitea.sha }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GITEA_TOKEN:-}" ]; then
+            echo "Missing secret: GITEA_TOKEN"
+            exit 1
+          fi
+
+          API_URL="${GITEA_API_BASE}/repos/${GITEA_REPOSITORY}"
+          TAG="latest-modules"
+          RELEASE_NAME="Latest BT USP Modules"
+          RELEASE_BODY="Auto-updated package release with current BT USP modules for:\n- BT_Modules (4-Series)\n- BT_Modules_3-Series (3-Series)"
+
+          # Fetch existing release by tag (if present).
+          release_json=$(curl -sS -H "Authorization: token ${GITEA_TOKEN}" "${API_URL}/releases/tags/${TAG}" || true)
+
+          release_id=$(RELEASE_JSON="$release_json" python3 - <<'PY'
+import json
+import os
+
+raw = os.environ.get("RELEASE_JSON", "").strip()
+if not raw:
+    print("")
+else:
+    try:
+        payload = json.loads(raw)
+    except Exception:
+        print("")
+    else:
+        rid = payload.get("id", "")
+        print(str(rid) if rid else "")
+PY
+)
+
+          # Delete existing release so assets are always clean and current.
+          if [ -n "${release_id}" ]; then
+            curl -sS -X DELETE \
+              -H "Authorization: token ${GITEA_TOKEN}" \
+              "${API_URL}/releases/${release_id}"
+          fi
+
+          create_payload=$(cat <<EOF
+{"tag_name":"${TAG}","target":"${GITEA_SHA}","name":"${RELEASE_NAME}","body":"${RELEASE_BODY}","draft":false,"prerelease":false}
+EOF
+)
+
+          created_json=$(curl -sS -X POST \
+            -H "Authorization: token ${GITEA_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "${create_payload}" \
+            "${API_URL}/releases")
+
+          new_release_id=$(RELEASE_JSON="$created_json" python3 - <<'PY'
+import json
+import os
+
+payload = json.loads(os.environ["RELEASE_JSON"])
+print(payload["id"])
+PY
+)
+
+          for file in dist/BT_Modules_latest.zip dist/BT_Modules_3-Series_latest.zip; do
+            name=$(basename "$file")
+            curl -sS -X POST \
+              -H "Authorization: token ${GITEA_TOKEN}" \
+              -H "Content-Type: application/zip" \
+              --data-binary "@${file}" \
+              "${API_URL}/releases/${new_release_id}/assets?name=${name}"
+          done
+
+          echo "Published latest module assets to release tag '${TAG}'."
