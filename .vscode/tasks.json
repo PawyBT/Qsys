@@ -1,0 +1,72 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build BT_QSC_V3 Release",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "QscQsys\\build.ps1",
+        "-Target",
+        "Build"
+      ],
+      "isBackground": false,
+      "group": "build"
+    },
+    {
+      "label": "Compile active BT USP Series 4",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& 'C:\\Program Files (x86)\\Crestron\\SIMPL\\SPlusCC.exe' /rebuild '${file}' /target series4"
+      ],
+      "isBackground": false,
+      "group": "build"
+    },
+    {
+      "label": "Regenerate BT V3 Modules",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "QscQsys\\generate_bt_usp.ps1"
+      ],
+      "isBackground": false,
+      "group": "build"
+    },
+    {
+      "label": "Compile all BT USP V3 Series 4",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Get-ChildItem 'QscQsys\\BT_Modules' -Filter '*V3-00.usp' | Sort-Object Name | ForEach-Object { & 'C:\\Program Files (x86)\\Crestron\\SIMPL\\SPlusCC.exe' /rebuild $_.FullName /target series4 }"
+      ],
+      "isBackground": false,
+      "group": "build"
+    },
+    {
+      "label": "Compile all BT USP V3 Series 3",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Get-ChildItem 'QscQsys\\BT_Modules_3-Series' -Filter '*V3-00_3-Series.usp' | Sort-Object Name | ForEach-Object { & 'C:\\Program Files (x86)\\Crestron\\SIMPL\\SPlusCC.exe' /rebuild $_.FullName /target series3 }"
+      ],
+      "isBackground": false,
+      "group": "build"
+    }
+  ]
+}
