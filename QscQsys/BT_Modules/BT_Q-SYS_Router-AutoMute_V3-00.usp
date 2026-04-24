@@ -60,6 +60,9 @@ Integer_Parameter OutputNumber;
    propDefaultUnit = unitString;
    propDefaultValue = "av-dsp01";
 #END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+   propDefaultValue = "room01-src";
+#END_PARAMETER_PROPERTIES
 
 
 

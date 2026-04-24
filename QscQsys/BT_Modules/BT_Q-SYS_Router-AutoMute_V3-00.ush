@@ -11,8 +11,8 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  Cmn1=BT_Q-SYS_Router-AutoMute_V3-00\\Programmierer: pawy / stwu\\\\Versionsdokumentati
-  Cmn2=on:\\\\V3-00 / 07.04.2026\\-uebernommen aus "Qsys Router AutoMute.
+  Cmn1=BT_Q-SYS_Router-AutoMute_V3-00\\Programierer    :   pawy\\\\Versionsdokumentation
+  Cmn2=:\\\\V3-00 / 07.04.2026\\-uebernommen aus "Qsys Router AutoMute.
   Cmn3=usp"\\-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden\\
   Cmn4=\\\\This module operates in much the same way as the Qsys Router.
   Cmn5=\\The difference is, instead of having separate control of the\\
@@ -105,7 +105,8 @@
   ObjTp=Dp
   H=4
   Tp=1
-  HD=False
+  HD=True
+  DV=room01-src
   NoS=False
   VVS=0
 [END]

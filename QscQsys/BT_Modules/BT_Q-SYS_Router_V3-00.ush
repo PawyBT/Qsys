@@ -11,7 +11,7 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  Cmn1=BT_Q-SYS_Router_V3-00\\Programmierer: pawy / stwu\\\\Versionsdokumentation:
+  Cmn1=BT_Q-SYS_Router_V3-00\\Programierer    :   pawy\\\\Versionsdokumentation:
   Cmn2=\\\\V3-00 / 07.04.2026\\-uebernommen aus "Qsys Router.usp"\\-BT-
   Cmn3=Formatierung und kompatible Parameter-Properties aus "BT_Q-SYS_Router_V1-
   Cmn4=00.usp" uebernommen\\
@@ -124,7 +124,7 @@
   H=8
   Tp=1
   HD=True
-  DV=zone01-src
+  DV=room01-src
   NoS=False
   VVS=0
 [END]

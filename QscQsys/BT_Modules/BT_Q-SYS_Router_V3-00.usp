@@ -52,7 +52,7 @@ Integer_Parameter OutputNumber;
    propDefaultValue = "av-dsp01";
 #END_PARAMETER_PROPERTIES
 #BEGIN_PARAMETER_PROPERTIES ComponentName
-   propDefaultValue = "zone01-src";
+   propDefaultValue = "room01-src";
 #END_PARAMETER_PROPERTIES
 
 
