@@ -1,9 +1,9 @@
-name: Publish Latest BT USP Modules
+name: Publish BT USP Modules Release
 
 on:
   push:
-    branches:
-      - master
+    tags:
+      - 'V*'
   workflow_dispatch:
 
 jobs:
@@ -23,17 +23,19 @@ jobs:
           set -euo pipefail
           mkdir -p dist
 
+          TAG_NAME="${{ github.ref_name }}"
+
           cd QscQsys/BT_Modules
-          zip -r ../../dist/BT_Modules_latest.zip . -x "*.gitkeep"
+          zip -r "../../dist/BT_Modules_${TAG_NAME}.zip" . -x "*.gitkeep"
           cd ../../
 
           cd QscQsys/BT_Modules_3-Series
-          zip -r ../../dist/BT_Modules_3-Series_latest.zip . -x "*.gitkeep"
+          zip -r "../../dist/BT_Modules_3-Series_${TAG_NAME}.zip" . -x "*.gitkeep"
           cd ../../
 
           ls -lh dist
 
-      - name: Publish/refresh latest release assets on Gitea
+      - name: Publish release assets to Gitea
         env:
           GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
           GITEA_API_BASE: ${{ github.server_url }}/api/v1
@@ -48,9 +50,9 @@ jobs:
           fi
 
           API_URL="${GITEA_API_BASE}/repos/${GITEA_REPOSITORY}"
-          TAG="latest-modules"
-          RELEASE_NAME="Latest BT USP Modules"
-          RELEASE_BODY="Auto-updated package release with current BT USP modules for:\n- BT_Modules (4-Series)\n- BT_Modules_3-Series (3-Series)"
+          TAG="${{ github.ref_name }}"
+          RELEASE_NAME="BT USP Modules ${TAG}"
+          RELEASE_BODY="BT USP module release ${TAG}:\n- BT_Modules (4-Series)\n- BT_Modules_3-Series (3-Series)"
 
           # Fetch existing release by tag (if present).
           release_json=$(curl -sS -H "Authorization: token ${GITEA_TOKEN}" "${API_URL}/releases/tags/${TAG}" || true)
@@ -79,7 +81,7 @@ jobs:
             exit 1
           fi
 
-          for file in dist/BT_Modules_latest.zip dist/BT_Modules_3-Series_latest.zip; do
+          for file in "dist/BT_Modules_${TAG}.zip" "dist/BT_Modules_3-Series_${TAG}.zip"; do
             name=$(basename "$file")
             curl -fsS -X POST \
               -H "Authorization: token ${GITEA_TOKEN}" \
@@ -88,4 +90,4 @@ jobs:
               "${API_URL}/releases/${new_release_id}/assets?name=${name}"
           done
 
-          echo "Published latest module assets to release tag '${TAG}'."
+          echo "Published module assets to release tag '${TAG}'."
