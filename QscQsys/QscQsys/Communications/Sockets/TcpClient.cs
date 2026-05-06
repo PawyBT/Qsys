@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Text;
 using Crestron.SimplSharp;
 using Crestron.SimplSharp.CrestronSockets;
 using QscQsys.ModuleFramework.Events;
@@ -80,7 +81,7 @@ namespace QscQsys.Communications.Sockets
 
                 if (numBytes > 0)
                 {
-                    var response = new string(client.IncomingDataBuffer.Take(numBytes).Select(b => (char)b).ToArray());
+                    var response = Encoding.UTF8.GetString(client.IncomingDataBuffer.Take(numBytes).ToArray());
                     OnResponseReceived(new StringEventArgs(response));
                 }
             }

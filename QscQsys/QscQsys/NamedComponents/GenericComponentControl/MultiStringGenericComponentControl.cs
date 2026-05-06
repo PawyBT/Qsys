@@ -18,6 +18,7 @@ namespace QscQsys.NamedComponents.GenericComponentControl
         public int ControlCount { get; private set; }
         public string BaseControlName { get; private set; }
         public string Separator { get; private set; }
+        public int StartIndex { get; private set; }
 
         public MultiStringGenericComponentControl()
         {
@@ -26,11 +27,12 @@ namespace QscQsys.NamedComponents.GenericComponentControl
         }
 
         [PublicAPI("S+")]
-        public void Initialize(string coreId, string componentName, string baseControlName, string separator, ushort controlCount)
+        public void Initialize(string coreId, string componentName, string baseControlName, string separator, ushort controlCount, ushort startIndex)
         {
             BaseControlName = baseControlName;
             Separator = string.IsNullOrEmpty(separator) ? " " : separator;
             ControlCount = controlCount;
+            StartIndex = startIndex == 0 ? 0 : 1;
             InternalInitialize(coreId, componentName);
         }
 
@@ -51,11 +53,13 @@ namespace QscQsys.NamedComponents.GenericComponentControl
                 // Pad index 0 so index 1 maps to _controlsByIndex[1]
                 _controlsByIndex.Add(null);
 
-                for (int i = 1; i <= ControlCount; i++)
+                for (int i = 0; i < ControlCount; i++)
                 {
-                    string controlName = BaseControlName + Separator + i;
+                    int nameIndex = StartIndex + i;
+                    int slotIndex = i + 1; // 1-based slot in _controlsByIndex
+                    string controlName = BaseControlName + Separator + nameIndex;
                     var control = component.LazyLoadComponentControl(controlName);
-                    _controls.Add(control, i);
+                    _controls.Add(control, slotIndex);
                     _controlsByIndex.Add(control);
                     SubscribeControl(control);
                 }

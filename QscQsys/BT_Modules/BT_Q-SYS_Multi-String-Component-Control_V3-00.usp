@@ -31,9 +31,14 @@ Parameter:
   ComponentName         Name der Q-SYS Komponente
   BaseControlName       Basisname der Controls (z.B. "src")
   NumberOfControls      Anzahl Controls (1..32)
+  SeparatorType         Trennzeichen zwischen BaseControlName und ID (0=Leerzeichen, 1=Punkt)
+  StartIndex            Startindex fuer die Nummerierung (0 oder 1)
 
-Daraus werden die Control-Namen erzeugt:
+Daraus werden die Control-Namen erzeugt (z.B. mit Separator=" " und StartIndex=1):
   "src 1", "src 2", ... "src N"
+
+Oder mit Separator="." und StartIndex=0:
+  "src.0", "src.1", ... "src.(N-1)"
 
 In/Outputs:
   SetStringValue[i]     String-Wert an Control i senden
@@ -46,17 +51,14 @@ Im SIMPL-Programm die Symbolgroesse auf die benoetigte Anzahl setzen.
 
 #DEFINE_CONSTANT MAX_CONTROLS 32
 
-#INCLUDEPATH "."
-#INCLUDEPATH "..\SIMPL"
-
 #USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
 
-String_Input _skip_,_skip_,_skip_,_skip_,_skip_,SetStringValue[MAX_CONTROLS][255];
+String_Input _skip_,_skip_,_skip_,_skip_,_skip_,_skip_,_skip_,SetStringValue[MAX_CONTROLS][255];
 
-String_Output _skip_,_skip_,_skip_,_skip_,_skip_,StringValue[MAX_CONTROLS];
+String_Output _skip_,_skip_,_skip_,_skip_,_skip_,_skip_,_skip_,StringValue[MAX_CONTROLS];
 
 String_Parameter CoreID[100], ComponentName[100], BaseControlName[100], DefaultDisplayName[100];
-Integer_Parameter NumberOfControls;
+Integer_Parameter NumberOfControls, StartIndex, SeparatorType;
 
 #BEGIN_PARAMETER_PROPERTIES CoreID
    propValidUnits = unitString;
@@ -78,6 +80,18 @@ Integer_Parameter NumberOfControls;
    propDefaultUnit = unitDecimal;
    propBounds = 1d , 32d;
    propDefaultValue = 1d;
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES SeparatorType
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propDefaultValue = 0d;
+   propList = { 0d, "Leerzeichen" }, { 1d, "Punkt" };
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES StartIndex
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propDefaultValue = 1d;
+   propList = { 0d, "Start at 0" }, { 1d, "Start at 1" };
 #END_PARAMETER_PROPERTIES
 
 MultiStringGenericComponentControl multiControl;
@@ -115,6 +129,13 @@ Callback Function NewIndexedStringChange(String cName, Integer index, String val
 Function Main()
 {
     Integer i;
+    String separatorStr[10];
+
+    // Separator-Typ in String umwandeln
+    If (SeparatorType = 1)
+        separatorStr = ".";
+    Else
+        separatorStr = " ";
 
     // Defaults setzen bis echte Werte vom Q-SYS kommen
     For (i = 1 To NumberOfControls)
@@ -123,5 +144,5 @@ Function Main()
     }
 
     RegisterDelegate(multiControl, newIndexedStringChange, NewIndexedStringChange);
-    multiControl.Initialize(CoreID, ComponentName, BaseControlName, " ", NumberOfControls);
+    multiControl.Initialize(CoreID, ComponentName, BaseControlName, separatorStr, NumberOfControls, StartIndex);
 }
