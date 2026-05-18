@@ -155,8 +155,19 @@ namespace QscQsys.Communications.Sockets
                 Logger.LogNotice("Connection starting {0}:{1}...", ipAddress, port);
                 _retryTimer.Stop();
 
+                // Clean up old socket before creating a new one
                 if (_client != null)
+                {
                     _client.SocketStatusChange -= Client_SocketStatusChange;
+                    try
+                    {
+                        _client.Dispose();
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.LogException(ex);
+                    }
+                }
 
                 _client = new TCPClient(ipAddress, port, 65535);
                 _client.SocketStatusChange += Client_SocketStatusChange;
@@ -180,6 +191,28 @@ namespace QscQsys.Communications.Sockets
                     return;
 
                 Logger.PrintLine("Connection was not established, retrying...");
+
+                var ipAddress = ProtectedIpAddress;
+                var port = ProtectedPort;
+                if (string.IsNullOrEmpty(ipAddress) || port <= 0)
+                    return;
+
+                // Clean up old socket before creating a new one
+                if (_client != null)
+                {
+                    _client.SocketStatusChange -= Client_SocketStatusChange;
+                    try
+                    {
+                        _client.Dispose();
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.LogException(ex);
+                    }
+                }
+
+                _client = new TCPClient(ipAddress, port, 65535);
+                _client.SocketStatusChange += Client_SocketStatusChange;
                 _client.ConnectToServerAsync(ConnectToServerCallback);
             }
         }

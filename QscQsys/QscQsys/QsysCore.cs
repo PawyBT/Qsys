@@ -713,6 +713,9 @@ namespace QscQsys
 
                     if (OnPrimaryIsConnected != null)
                         OnPrimaryIsConnected(_coreId, 1);
+
+                    if (!_isInitialized && _primaryCoreActive)
+                        _waitForConnection.Reset(100);
                 }
                 else if (_primaryIsConnected && args.Payload != 1)
                 {
@@ -749,6 +752,9 @@ namespace QscQsys
 
                     if (OnBackupIsConnected != null)
                         OnBackupIsConnected(_coreId, 1);
+
+                    if (!_isInitialized && _backupCoreActive)
+                        _waitForConnection.Reset(100);
                 }
                 else if (_backupIsConnected && args.Payload != 1)
                 {

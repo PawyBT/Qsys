@@ -108,7 +108,7 @@
         <member name="M:QscQsys.Communications.StringExtensions.ReplaceHex(System.String)" />
         <member name="M:QscQsys.Component.#ctor(System.Boolean)" />
         <member name="M:QscQsys.Component.Equals(QscQsys.Component)" />
-        <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[QscQsys.ControlName, BT_QSC_V3, Version=1.0.0.29019, Culture=neutral, PublicKeyToken=null]])" />
+        <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[QscQsys.ControlName, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]])" />
         <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]])" />
         <member name="M:QscQsys.ComponentChange.#ctor" />
         <member name="M:QscQsys.ComponentChangeParams.#ctor" />
@@ -146,19 +146,19 @@
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangeStringValue(System.String)" />
-        <member name="M:QscQsys.Intermediaries.NamedComponent.Create(System.String,QscQsys.QsysCore,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.29019, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedComponent.Create(System.String,QscQsys.QsysCore,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.GetComponentControls" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.GetComponentControlsSubscribe" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.LazyLoadComponentControl(System.String)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.LazyLoadComponentControl(System.String,System.Boolean)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.ToComponentSubscribeControls" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.TryGetComponentControl(System.String,QscQsys.Intermediaries.NamedComponentControl@)" />
-        <member name="M:QscQsys.Intermediaries.NamedComponentControl.Create(System.String,QscQsys.Intermediaries.NamedComponent,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.29019, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedComponentControl.Create(System.String,QscQsys.Intermediaries.NamedComponent,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangeStringValue(System.String)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.ToControlName" />
-        <member name="M:QscQsys.Intermediaries.NamedControl.Create(System.String,QscQsys.QsysCore,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.29019, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedControl.Create(System.String,QscQsys.QsysCore,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangeStringValue(System.String)" />
