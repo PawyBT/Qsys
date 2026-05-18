@@ -54,10 +54,22 @@ jobs:
           RELEASE_NAME="BT USP Modules ${TAG}"
           RELEASE_BODY="BT USP module release ${TAG}:\n- BT_Modules (4-Series)\n- BT_Modules_3-Series (3-Series)"
 
-          # Fetch existing release by tag (if present).
-          release_json=$(curl -sS -H "Authorization: token ${GITEA_TOKEN}" "${API_URL}/releases/tags/${TAG}" || true)
+          echo "Using API URL: ${API_URL}"
+          echo "Publishing tag: ${TAG}"
 
-          release_id=$(printf '%s' "$release_json" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
+          # Fetch existing release by tag (if present).
+          release_status=$(curl -sS -o /tmp/release-by-tag.json -w "%{http_code}" \
+            -H "Authorization: token ${GITEA_TOKEN}" \
+            "${API_URL}/releases/tags/${TAG}")
+
+          release_id=""
+          if [ "${release_status}" = "200" ]; then
+            release_id=$(python3 -c "import json; print(json.load(open('/tmp/release-by-tag.json')).get('id', ''))")
+          elif [ "${release_status}" != "404" ]; then
+            echo "Unexpected status when reading release by tag: ${release_status}"
+            cat /tmp/release-by-tag.json
+            exit 1
+          fi
 
           # Delete existing release so assets are always clean and current.
           if [ -n "${release_id}" ]; then
@@ -66,7 +78,7 @@ jobs:
               "${API_URL}/releases/${release_id}"
           fi
 
-          create_payload="{\"tag_name\":\"${TAG}\",\"target\":\"${GITEA_SHA}\",\"name\":\"${RELEASE_NAME}\",\"body\":\"${RELEASE_BODY}\",\"draft\":false,\"prerelease\":false}"
+          create_payload="{\"tag_name\":\"${TAG}\",\"target_commitish\":\"${GITEA_SHA}\",\"name\":\"${RELEASE_NAME}\",\"body\":\"${RELEASE_BODY}\",\"draft\":false,\"prerelease\":false}"
 
           created_json=$(curl -fsS -X POST \
             -H "Authorization: token ${GITEA_TOKEN}" \
@@ -74,19 +86,20 @@ jobs:
             -d "${create_payload}" \
             "${API_URL}/releases")
 
-          new_release_id=$(printf '%s' "$created_json" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
+          new_release_id=$(printf '%s' "$created_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('id', ''))")
           if [ -z "${new_release_id}" ]; then
             echo "Failed to parse release id from API response"
             echo "$created_json"
             exit 1
           fi
 
+          echo "Created release id: ${new_release_id}"
+
           for file in "dist/BT_Modules_${TAG}.zip" "dist/BT_Modules_3-Series_${TAG}.zip"; do
             name=$(basename "$file")
             curl -fsS -X POST \
               -H "Authorization: token ${GITEA_TOKEN}" \
-              -H "Content-Type: application/zip" \
-              --data-binary "@${file}" \
+              -F "attachment=@${file}" \
               "${API_URL}/releases/${new_release_id}/assets?name=${name}"
           done
 
