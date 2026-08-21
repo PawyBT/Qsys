@@ -11,7 +11,7 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  Cmn1=BT_Q-SYS_Matrix-Mixer-Input-Fader_V3-00\\Programmierer: pawy / stwu\\
+  Cmn1=BT_Q-SYS_Matrix-Mixer-Input-Fader_V3-00\\Programierer    :   pawy\\
   Cmn2=\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen aus||1
   Cmn3="Qsys Matrix Mixer Input Fader.usp"\\-BT-Formatierung generiert,||1
   Cmn4=kein Legacy-BT-Modul vorhanden\\
@@ -81,7 +81,7 @@
   Expand2=expand_separately
   ProgramTree=Logic
   SymbolTree=46
-  UserSymTreeName=BT_Q-SYS_V3
+  UserSymTreeName=X_Old
   Hint=
   PdfHelp=
   HelpID= 

@@ -13,10 +13,12 @@ namespace QscQsys.NamedComponents
         public const ushort GainStringRoundingHalf = 2;
 
         public delegate void VolumeChange(SimplSharpString cName, ushort value);
+        public delegate void VolumePercentChange(SimplSharpString cName, ushort value);
         public delegate void MuteChange(SimplSharpString cName, ushort value);
         public delegate void GainStringChange(SimplSharpString cName, SimplSharpString value);
         public delegate void FormattedGainStringChange(SimplSharpString cName, SimplSharpString value);
         public VolumeChange newVolumeChange { get; set; }
+        public VolumePercentChange newVolumePercentChange { get; set; }
         public MuteChange newMuteChange { get; set; }
         public GainStringChange newGainStringChange { get; set; }
         public FormattedGainStringChange newFormattedGainStringChange { get; set; }
@@ -215,6 +217,10 @@ namespace QscQsys.NamedComponents
                 var callback = newVolumeChange;
                 if (callback != null)
                     callback(ComponentName, (ushort)_currentLvl);
+
+                var percentCallback = newVolumePercentChange;
+                if (percentCallback != null)
+                    percentCallback(ComponentName, SimplUtils.ScaleToPercent(realPosition));
             }
 
             if (args.Type == "value" || args.Type == "change")
@@ -396,6 +402,10 @@ namespace QscQsys.NamedComponents
                 if (callback != null)
                     callback(ComponentName, (ushort)_currentLvl);
 
+                var percentCallback = newVolumePercentChange;
+                if (percentCallback != null)
+                    percentCallback(ComponentName, SimplUtils.ScaleToPercent(Math.Min(1.0d, Math.Max(0.0d, _emulatedPosition))));
+
                 _stepperDisplayTimer.Reset(DisplayIntervalMs);
             }
         }
@@ -439,6 +449,16 @@ namespace QscQsys.NamedComponents
         {
             if (GainControl != null)
                 GainControl.SendChangePosition(SimplUtils.ScaleToDouble(value));
+        }
+
+        /// <summary>
+        /// Sets the current volume value in percent (0-100).
+        /// </summary>
+        /// <param name="value">Percent value to set the fader to.</param>
+        public void VolumePercent(ushort value)
+        {
+            if (GainControl != null)
+                GainControl.SendChangePosition(SimplUtils.PercentToDouble(value));
         }
 
         public void Decibels(double value)

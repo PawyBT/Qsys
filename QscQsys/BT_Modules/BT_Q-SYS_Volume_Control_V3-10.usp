@@ -1,0 +1,207 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Volume_Control_V3-10.usp
+Erzeugt         :   15.04.2026
+Letztes Update  :   14.08.2026
+Version         :   3.10
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Volume_Control_V3-10"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Volume_Control_V3-10
+Programmierer    :   pawy
+
+Versionsdokumentation:
+
+V3-10 / 14.08.2026
+-Feedback auf Prozent (0..100) umgestellt
+-Feedback-Ausgang auf FB_Volume vereinheitlicht
+
+V3-00 / 15.04.2026
+-uebernommen aus "Qsys Fader.usp"
+-BT-Formatierung und kompatible Parameter-Properties aus "BT_Q-SYS_Volume_Control_V1-00.usp" uebernommen
+
+OUTPUTS:
+-FB_Volume: Prozent-Feedback 0..100
+-FB_Volume_dB: Gain-Feedback als String (gemaess GainDisplayRoundingMode)
+
+INPUTS:
+-Volume: Sollwert in Prozent 0..100 (Skalierung erfolgt im Sharp-Teil)
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+#ENABLE_TRACE
+
+#DEFINE_CONSTANT true 1
+#DEFINE_CONSTANT false 0
+
+
+
+Digital_Input MuteOn, MuteOff, MuteToggle, VolUp, VolDn;
+Analog_Input Volume;
+// Analog_Input VolumeDB;
+
+Digital_Output MuteIsOn, MuteIsOff;
+String_Output _skip_, _skip_, FB_Volume_dB;
+Analog_Output FB_Volume;
+
+String_Parameter _skip_,_skip_,_skip_,_skip_,_skip_,_skip_, _skip_, CoreID[100], ComponentName[100];                                       
+
+Integer_Parameter GainDisplayRoundingMode;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ComponentName
+   propDefaultValue = "room01-vol";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES GainDisplayRoundingMode
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propDefaultValue = 2d;
+   propList = { 0d , "Raw" } , { 1d , "Whole dB" } , { 2d , "0.5 dB" };
+#END_PARAMETER_PROPERTIES
+
+
+
+
+
+
+
+QsysFader fader;
+integer currentVolume;
+signed_integer volDb;
+integer volDbSemephore;
+
+Push MuteOn
+{
+	fader.Mute(true);
+}
+
+Push MuteOff
+{
+	fader.Mute(false);
+}
+
+Push MuteToggle
+{
+	if(MuteIsOn)
+	{
+		fader.Mute(false);
+	}
+	else
+	{
+		fader.Mute(true);
+	}
+}
+
+Push VolUp
+{
+	fader.StepperIncrease(true);
+}
+
+Release VolUp
+{
+	fader.StepperIncrease(false);
+}
+
+Push VolDn
+{
+	fader.StepperDecrease(true);
+}
+
+Release VolDn
+{
+	fader.StepperDecrease(false);
+}
+
+Threadsafe Change Volume
+{
+	integer x;
+	
+	if(Volume = 0)
+	{
+		fader.VolumePercent(0);
+	}
+	else 
+	{
+		While(x != Volume)
+		{
+			x = Volume;
+			fader.VolumePercent(x);
+		}
+	}
+}
+
+// Change VolumeDB
+// {
+// 	signed_integer x;
+// 	volDb = VolumeDB;
+	
+// 	if(volDbSemephore)
+// 	{
+// 		volDbSemephore = false;
+// 		if(volDB = 0)
+// 		{
+// 			x = volDb;
+// 			fader.Decibels(x);
+// 		}
+// 		while(x != volDb)
+// 		{
+// 			x = volDb;
+// 			fader.Decibels(x);
+// 		}
+		
+// 		volDbSemephore = true;
+// 	}
+// }
+
+Callback Function onVolumePercentChange(string cName, integer value)
+{
+	FB_Volume = value;
+}
+
+Callback Function onMuteChange(string cName, integer value)
+{
+	MuteIsOn = value;
+	MuteIsOff = !value;
+}
+
+callback function onGainStringChange(string cName, string value)
+{
+	// Raw Q-SYS gain string remains available via the original delegate.
+	// This module now uses the formatted callback for FB_Volume_dB.
+
+}
+
+callback function onFormattedGainStringChange(string cName, string value)
+{
+	FB_Volume_dB = value;
+}
+
+Function Main()
+{              
+	fader.SetGainStringRoundingMode(GainDisplayRoundingMode);
+	RegisterDelegate(fader, newVolumePercentChange, onVolumePercentChange);
+	RegisterDelegate(fader, newMuteChange, onMuteChange); 
+	RegisterDelegate(fader, newGainStringChange, onGainStringChange);
+	RegisterDelegate(fader, newFormattedGainStringChange, onFormattedGainStringChange);
+	fader.Initialize(CoreID, ComponentName);                                  
+	
+	volDbSemephore = true;
+}

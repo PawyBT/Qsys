@@ -629,6 +629,7 @@ $outputDllPath = Join-Path $scriptRoot "QscQsys\bin\$Configuration\$AssemblyName
 if ($Target -ne "Clean") {
     $syncTargets = @(
         @{ Directory = (Join-Path $scriptRoot "Module\SPlsWork"); FileName = "$AssemblyName.dll" },
+        @{ Directory = (Join-Path $scriptRoot "BT_Modules\SPlsWork"); FileName = "$AssemblyName.dll" },
         @{ Directory = (Join-Path $scriptRoot "BT_Modules"); FileName = "$AssemblyName.dll" }
     )
 

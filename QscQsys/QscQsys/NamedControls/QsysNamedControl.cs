@@ -12,12 +12,15 @@ namespace QscQsys.NamedControls
     public sealed class QsysNamedControl: IDisposable
     {
         public delegate void NamedControlUIntChange(SimplSharpString cName, ushort uIntData);
+        public delegate void NamedControlUIntPercentChange(SimplSharpString cName, ushort uIntPercentData);
         public delegate void NamedControlIntChange(SimplSharpString cName, short intData);
         public delegate void NamedControlStringChange(SimplSharpString cNmae, SimplSharpString stringData);
         public delegate void NamdControlListChange(SimplSharpString cName, ushort itemsCount, SimplSharpString xsig);
         public delegate void NamedControlListSelectedItem(ushort index, SimplSharpString name);
         [PublicAPI("S+")]
         public NamedControlUIntChange newNamedControlUIntChange { get; set; }
+        [PublicAPI("S+")]
+        public NamedControlUIntPercentChange newNamedControlUIntPercentChange { get; set; }
         [PublicAPI("S+")]
         public NamedControlIntChange newNamedControlIntChange { get; set; }
         [PublicAPI("S+")]
@@ -94,6 +97,15 @@ namespace QscQsys.NamedControls
                 Control.SendChangePosition(SimplUtils.ScaleToDouble(value));
             else
                 Control.SendChangeDoubleValue(value);
+        }
+
+        [PublicAPI("S+")]
+        public void SetUnsignedPercent(ushort value)
+        {
+            if (Control == null)
+                return;
+
+            Control.SendChangePosition(SimplUtils.PercentToDouble(value));
         }
 
         [PublicAPI("S+")]
@@ -188,6 +200,7 @@ namespace QscQsys.NamedControls
         private void UpdatateIntegerState(QsysStateData state)
         {
             var positionCallback = newNamedControlUIntChange;
+            var positionPercentCallback = newNamedControlUIntPercentChange;
             var valueCallback = newNamedControlIntChange;
             switch (state.Type)
             {
@@ -195,6 +208,8 @@ namespace QscQsys.NamedControls
 
                     if (positionCallback != null)
                         positionCallback(ControlName, SimplUtils.ScaleToUshort(state.Position));
+                    if (positionPercentCallback != null)
+                        positionPercentCallback(ControlName, SimplUtils.ScaleToPercent(state.Position));
                     break;
                 case "value":
 
@@ -204,6 +219,8 @@ namespace QscQsys.NamedControls
                 case "change":
                     if (positionCallback != null)
                         positionCallback(ControlName, SimplUtils.ScaleToUshort(state.Position));
+                    if (positionPercentCallback != null)
+                        positionPercentCallback(ControlName, SimplUtils.ScaleToPercent(state.Position));
                     if (valueCallback != null)
                         valueCallback(ControlName, (short)state.Value);
                     break;

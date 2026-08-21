@@ -8,8 +8,10 @@ namespace QscQsys.NamedComponents
     {
         public delegate void MuteChange(SimplSharpString cName, ushort value);
         public delegate void VolumeChange(SimplSharpString cName, ushort value);
+        public delegate void VolumePercentChange(SimplSharpString cName, ushort value);
         public MuteChange newMuteChange { get; set; }
         public VolumeChange newVolumeChange { get; set; }
+        public VolumePercentChange newVolumePercentChange { get; set; }
 
         private ushort _input;
         private bool _initialized;
@@ -93,6 +95,12 @@ namespace QscQsys.NamedComponents
                 GainControl.SendChangePosition(SimplUtils.ScaleToDouble(value));
         }
 
+        public void SetGainPercent(ushort value)
+        {
+            if (GainControl != null)
+                GainControl.SendChangePosition(SimplUtils.PercentToDouble(value));
+        }
+
         #region Mute Control Callbacks
 
         private void SubscribeMuteControl(NamedComponentControl muteControl)
@@ -143,6 +151,10 @@ namespace QscQsys.NamedComponents
             var callback = newVolumeChange;
             if (callback != null)
                 callback(GainControlName, SimplUtils.ScaleToUshort(args.Position));
+
+            var percentCallback = newVolumePercentChange;
+            if (percentCallback != null)
+                percentCallback(GainControlName, SimplUtils.ScaleToPercent(args.Position));
         }
 
         #endregion

@@ -13,11 +13,17 @@ namespace QscQsys.NamedComponents.GenericComponentControl
         public delegate void ControlIntegerChangedDelegate(
             SimplSharpString componentName, SimplSharpString controlName, ushort data);
 
+        public delegate void ControlIntegerPercentChangedDelegate(
+            SimplSharpString componentName, SimplSharpString controlName, ushort data);
+
         public delegate void ControlSignedIntegerChangedDelegate(
             SimplSharpString componentName, SimplSharpString controlName, short data);
 
         [PublicAPI("S+")]
         public ControlIntegerChangedDelegate UnsignedDataChangedCallback { get; set; }
+
+        [PublicAPI("S+")]
+        public ControlIntegerPercentChangedDelegate UnsignedPercentDataChangedCallback { get; set; }
 
         [PublicAPI("S+")]
         public ControlSignedIntegerChangedDelegate SignedDataChangedCallback { get; set; }
@@ -40,6 +46,15 @@ namespace QscQsys.NamedComponents.GenericComponentControl
                 Control.SendChangePosition(SimplUtils.ScaleToDouble(value));
             else
                 Control.SendChangeDoubleValue(value);
+        }
+
+        [PublicAPI("S+")]
+        public void SetUnsignedPercent(ushort value)
+        {
+            if (Control == null)
+                return;
+
+            Control.SendChangePosition(SimplUtils.PercentToDouble(value));
         }
 
         [PublicAPI("S+")]
@@ -83,9 +98,13 @@ namespace QscQsys.NamedComponents.GenericComponentControl
         private void FireUnsignedCallback(QsysStateData state)
         {
             var unsignedCallback = UnsignedDataChangedCallback;
+            var unsignedPercentCallback = UnsignedPercentDataChangedCallback;
 
             if (unsignedCallback != null)
                 unsignedCallback(Control.Component.Name, Control.Name, SimplUtils.ScaleToUshort(state.Position));
+
+            if (unsignedPercentCallback != null)
+                unsignedPercentCallback(Control.Component.Name, Control.Name, SimplUtils.ScaleToPercent(state.Position));
         }
 
         private void FireSignedCallback(QsysStateData state)

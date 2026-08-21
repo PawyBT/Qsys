@@ -108,7 +108,7 @@
         <member name="M:QscQsys.Communications.StringExtensions.ReplaceHex(System.String)" />
         <member name="M:QscQsys.Component.#ctor(System.Boolean)" />
         <member name="M:QscQsys.Component.Equals(QscQsys.Component)" />
-        <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[QscQsys.ControlName, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]])" />
+        <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[QscQsys.ControlName, BT_QSC_V3, Version=1.0.0.27996, Culture=neutral, PublicKeyToken=null]])" />
         <member name="M:QscQsys.Component.Instantiate(System.String,System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]])" />
         <member name="M:QscQsys.ComponentChange.#ctor" />
         <member name="M:QscQsys.ComponentChangeParams.#ctor" />
@@ -146,19 +146,19 @@
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.IQsysIntermediaryControl.SendChangeStringValue(System.String)" />
-        <member name="M:QscQsys.Intermediaries.NamedComponent.Create(System.String,QscQsys.QsysCore,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedComponent.Create(System.String,QscQsys.QsysCore,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.27996, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.GetComponentControls" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.GetComponentControlsSubscribe" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.LazyLoadComponentControl(System.String)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.LazyLoadComponentControl(System.String,System.Boolean)" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.ToComponentSubscribeControls" />
         <member name="M:QscQsys.Intermediaries.NamedComponent.TryGetComponentControl(System.String,QscQsys.Intermediaries.NamedComponentControl@)" />
-        <member name="M:QscQsys.Intermediaries.NamedComponentControl.Create(System.String,QscQsys.Intermediaries.NamedComponent,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedComponentControl.Create(System.String,QscQsys.Intermediaries.NamedComponent,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.27996, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.SendChangeStringValue(System.String)" />
         <member name="M:QscQsys.Intermediaries.NamedComponentControl.ToControlName" />
-        <member name="M:QscQsys.Intermediaries.NamedControl.Create(System.String,QscQsys.QsysCore,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.17439, Culture=neutral, PublicKeyToken=null]]@)" />
+        <member name="M:QscQsys.Intermediaries.NamedControl.Create(System.String,QscQsys.QsysCore,System.Boolean,System.Action`1[[QscQsys.QsysStateData, BT_QSC_V3, Version=1.0.0.27996, Culture=neutral, PublicKeyToken=null]]@)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangeDoubleValue(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangePosition(System.Double)" />
         <member name="M:QscQsys.Intermediaries.NamedControl.SendChangeStringValue(System.String)" />
@@ -223,10 +223,15 @@
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.#ctor" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.SetSignedInteger(System.Int32,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.SetUnsignedInteger(System.UInt16,System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.SetUnsignedPercent(System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerChangedDelegate.#ctor(System.Object,System.IntPtr)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerChangedDelegate.BeginInvoke(Crestron.SimplSharp.SimplSharpString,Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerChangedDelegate.EndInvoke(System.IAsyncResult)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerChangedDelegate.Invoke(Crestron.SimplSharp.SimplSharpString,Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerPercentChangedDelegate.#ctor(System.Object,System.IntPtr)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerPercentChangedDelegate.BeginInvoke(Crestron.SimplSharp.SimplSharpString,Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerPercentChangedDelegate.EndInvoke(System.IAsyncResult)" />
+        <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerPercentChangedDelegate.Invoke(Crestron.SimplSharp.SimplSharpString,Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlSignedIntegerChangedDelegate.#ctor(System.Object,System.IntPtr)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlSignedIntegerChangedDelegate.BeginInvoke(Crestron.SimplSharp.SimplSharpString,Crestron.SimplSharp.SimplSharpString,System.Int16,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlSignedIntegerChangedDelegate.EndInvoke(System.IAsyncResult)" />
@@ -385,6 +390,7 @@
         <member name="M:QscQsys.NamedComponents.QsysFader.StepperTime(System.Double)" />
         <member name="M:QscQsys.NamedComponents.QsysFader.StepperTime(System.Int16)" />
         <member name="M:QscQsys.NamedComponents.QsysFader.Volume(System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.QsysFader.VolumePercent(System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysFader+FormattedGainStringChange.#ctor(System.Object,System.IntPtr)" />
         <member name="M:QscQsys.NamedComponents.QsysFader+FormattedGainStringChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,Crestron.SimplSharp.SimplSharpString,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.QsysFader+FormattedGainStringChange.EndInvoke(System.IAsyncResult)" />
@@ -401,6 +407,10 @@
         <member name="M:QscQsys.NamedComponents.QsysFader+VolumeChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.QsysFader+VolumeChange.EndInvoke(System.IAsyncResult)" />
         <member name="M:QscQsys.NamedComponents.QsysFader+VolumeChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.QsysFader+VolumePercentChange.#ctor(System.Object,System.IntPtr)" />
+        <member name="M:QscQsys.NamedComponents.QsysFader+VolumePercentChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
+        <member name="M:QscQsys.NamedComponents.QsysFader+VolumePercentChange.EndInvoke(System.IAsyncResult)" />
+        <member name="M:QscQsys.NamedComponents.QsysFader+VolumePercentChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerCrosspoint.#ctor" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerCrosspoint.Initialize(System.String,System.String,System.UInt16,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerCrosspoint.SetCrossPointGain(System.UInt16)" />
@@ -416,6 +426,7 @@
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader.#ctor" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader.Initialize(System.String,System.String,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader.SetGain(System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader.SetGainPercent(System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader.SetMute(System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+MuteChange.#ctor(System.Object,System.IntPtr)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+MuteChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
@@ -425,6 +436,10 @@
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumeChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumeChange.EndInvoke(System.IAsyncResult)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumeChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumePercentChange.#ctor(System.Object,System.IntPtr)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumePercentChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumePercentChange.EndInvoke(System.IAsyncResult)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumePercentChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputAllCrosspoints.#ctor" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputAllCrosspoints.Initialize(System.String,System.String,System.UInt16,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputAllCrosspoints.SetCrossPointMute(System.UInt16,System.UInt16)" />
@@ -435,6 +450,7 @@
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.#ctor" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.Initialize(System.String,System.String,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.SetGain(System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.SetGainPercent(System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.SetMute(System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+MuteChange.#ctor(System.Object,System.IntPtr)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+MuteChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
@@ -444,6 +460,10 @@
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumeChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumeChange.EndInvoke(System.IAsyncResult)" />
         <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumeChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumePercentChange.#ctor(System.Object,System.IntPtr)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumePercentChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumePercentChange.EndInvoke(System.IAsyncResult)" />
+        <member name="M:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumePercentChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
         <member name="M:QscQsys.NamedComponents.QsysMediacastRouter.#ctor" />
         <member name="M:QscQsys.NamedComponents.QsysMediacastRouter.Initialize(System.String,System.String,System.Int32)" />
         <member name="M:QscQsys.NamedComponents.QsysMediacastRouter.InputSelect(System.Int32)" />
@@ -588,6 +608,7 @@
         <member name="M:QscQsys.NamedControls.QsysNamedControl.SetSignedInteger(System.Int32,System.UInt16)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl.SetString(System.String)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl.SetUnsignedInteger(System.UInt16,System.UInt16)" />
+        <member name="M:QscQsys.NamedControls.QsysNamedControl.SetUnsignedPercent(System.UInt16)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl+NamdControlListChange.#ctor(System.Object,System.IntPtr)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl+NamdControlListChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,Crestron.SimplSharp.SimplSharpString,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl+NamdControlListChange.EndInvoke(System.IAsyncResult)" />
@@ -608,6 +629,10 @@
         <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntChange.EndInvoke(System.IAsyncResult)" />
         <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
+        <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntPercentChange.#ctor(System.Object,System.IntPtr)" />
+        <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntPercentChange.BeginInvoke(Crestron.SimplSharp.SimplSharpString,System.UInt16,System.AsyncCallback,System.Object)" />
+        <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntPercentChange.EndInvoke(System.IAsyncResult)" />
+        <member name="M:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntPercentChange.Invoke(Crestron.SimplSharp.SimplSharpString,System.UInt16)" />
         <member name="M:QscQsys.QsysCore.#ctor" />
         <member name="M:QscQsys.QsysCore.Debug(System.UInt16)" />
         <member name="M:QscQsys.QsysCore.Dispose" />
@@ -689,8 +714,12 @@
         <member name="M:QscQsys.Utils.ControlNameUtils.GetThresholdControlName" />
         <member name="M:QscQsys.Utils.SimplUtils.BoolFromSplus(System.UInt16)" />
         <member name="M:QscQsys.Utils.SimplUtils.BoolToSplus(System.Boolean)" />
+        <member name="M:QscQsys.Utils.SimplUtils.PercentToDouble(System.UInt16)" />
         <member name="M:QscQsys.Utils.SimplUtils.ScaleToDouble(System.Int32)" />
         <member name="M:QscQsys.Utils.SimplUtils.ScaleToDouble(System.UInt16)" />
+        <member name="M:QscQsys.Utils.SimplUtils.ScaleToPercent(System.Double)" />
+        <member name="M:QscQsys.Utils.SimplUtils.ScaleToPercent(System.Int32)" />
+        <member name="M:QscQsys.Utils.SimplUtils.ScaleToPercent(System.UInt16)" />
         <member name="M:QscQsys.Utils.SimplUtils.ScaleToUshort(System.Double)" />
         <member name="M:QscQsys.XSig.ClearOutputs" />
         <member name="M:QscQsys.XSig.GetBytes(System.Int32,System.Boolean)" />
@@ -817,6 +846,7 @@
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.BoolGenericComponentControl.DataChangedCallback" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.SignedDataChangedCallback" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.UnsignedDataChangedCallback" />
+        <member name="P:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl.UnsignedPercentDataChangedCallback" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl.newNameControlListSelectedItemChange" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl.newNamedControlListChange" />
         <member name="P:QscQsys.NamedComponents.GenericComponentControl.MultiStringGenericComponentControl.BaseControlName" />
@@ -867,6 +897,7 @@
         <member name="P:QscQsys.NamedComponents.QsysFader.newGainStringChange" />
         <member name="P:QscQsys.NamedComponents.QsysFader.newMuteChange" />
         <member name="P:QscQsys.NamedComponents.QsysFader.newVolumeChange" />
+        <member name="P:QscQsys.NamedComponents.QsysFader.newVolumePercentChange" />
         <member name="P:QscQsys.NamedComponents.QsysFader.StepperDecreaseControl" />
         <member name="P:QscQsys.NamedComponents.QsysFader.StepperHoldOffControl" />
         <member name="P:QscQsys.NamedComponents.QsysFader.StepperIncreaseControl" />
@@ -880,11 +911,13 @@
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerInputFader.MuteControl" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerInputFader.newMuteChange" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerInputFader.newVolumeChange" />
+        <member name="P:QscQsys.NamedComponents.QsysMatrixMixerInputFader.newVolumePercentChange" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerOutputAllCrosspoints.newCrossPointMuteChange" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.GainControl" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.MuteControl" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.newMuteChange" />
         <member name="P:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.newVolumeChange" />
+        <member name="P:QscQsys.NamedComponents.QsysMatrixMixerOutputFader.newVolumePercentChange" />
         <member name="P:QscQsys.NamedComponents.QsysMediacastRouter.CurrentSelectedInput" />
         <member name="P:QscQsys.NamedComponents.QsysMediacastRouter.InputControl" />
         <member name="P:QscQsys.NamedComponents.QsysMediacastRouter.Output" />
@@ -948,6 +981,7 @@
         <member name="P:QscQsys.NamedControls.QsysNamedControl.newNamedControlListChange" />
         <member name="P:QscQsys.NamedControls.QsysNamedControl.newNamedControlStringChange" />
         <member name="P:QscQsys.NamedControls.QsysNamedControl.newNamedControlUIntChange" />
+        <member name="P:QscQsys.NamedControls.QsysNamedControl.newNamedControlUIntPercentChange" />
         <member name="P:QscQsys.QsysCore.BackupCoreActive" />
         <member name="P:QscQsys.QsysCore.BackupHost" />
         <member name="P:QscQsys.QsysCore.CoreId" />
@@ -1100,6 +1134,7 @@
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.BoolGenericComponentControl+ControlBoolChangedDelegate" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerChangedDelegate" />
+        <member name="T:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlIntegerPercentChangedDelegate" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.IntegerGenericComponentControl+ControlSignedIntegerChangedDelegate" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl" />
         <member name="T:QscQsys.NamedComponents.GenericComponentControl.ListGenericComponentControl+NamdControlListChange" />
@@ -1132,17 +1167,20 @@
         <member name="T:QscQsys.NamedComponents.QsysFader+GainStringChange" />
         <member name="T:QscQsys.NamedComponents.QsysFader+MuteChange" />
         <member name="T:QscQsys.NamedComponents.QsysFader+VolumeChange" />
+        <member name="T:QscQsys.NamedComponents.QsysFader+VolumePercentChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerCrosspoint" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerCrosspoint+CrossPointGainChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerCrosspoint+CrossPointMuteChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerInputFader" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerInputFader+MuteChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumeChange" />
+        <member name="T:QscQsys.NamedComponents.QsysMatrixMixerInputFader+VolumePercentChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerOutputAllCrosspoints" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerOutputAllCrosspoints+CrossPointMuteChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerOutputFader" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+MuteChange" />
         <member name="T:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumeChange" />
+        <member name="T:QscQsys.NamedComponents.QsysMatrixMixerOutputFader+VolumePercentChange" />
         <member name="T:QscQsys.NamedComponents.QsysMediacastRouter" />
         <member name="T:QscQsys.NamedComponents.QsysMediacastRouter+RouterInputChangeDelegate" />
         <member name="T:QscQsys.NamedComponents.QsysMeter" />
@@ -1181,6 +1219,7 @@
         <member name="T:QscQsys.NamedControls.QsysNamedControl+NamedControlListSelectedItem" />
         <member name="T:QscQsys.NamedControls.QsysNamedControl+NamedControlStringChange" />
         <member name="T:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntChange" />
+        <member name="T:QscQsys.NamedControls.QsysNamedControl+NamedControlUIntPercentChange" />
         <member name="T:QscQsys.QsysCore" />
         <member name="T:QscQsys.QsysCore+BackupIsActive" />
         <member name="T:QscQsys.QsysCore+BackupIsConnectedStatus" />

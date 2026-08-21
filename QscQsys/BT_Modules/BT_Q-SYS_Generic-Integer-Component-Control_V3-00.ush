@@ -11,8 +11,8 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  Cmn1=BT_Q-SYS_Generic-Integer-Component-Control_V3-00\\Programmierer:
-  Cmn2=||1pawy / stwu\\\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen||1
+  Cmn1=BT_Q-SYS_Generic-Integer-Component-Control_V3-00\\Programierer||2
+  Cmn2=||2:   pawy\\\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen||1
   Cmn3=aus "Qsys Generic Integer Component Control.usp"\\-BT-Formatierung||1
   Cmn4=generiert, kein Legacy-BT-Modul vorhanden\\
 [END]
@@ -61,7 +61,7 @@
   Expand2=expand_separately
   ProgramTree=Logic
   SymbolTree=46
-  UserSymTreeName=BT_Q-SYS_V3
+  UserSymTreeName=X_Old
   Hint=
   PdfHelp=
   HelpID= 

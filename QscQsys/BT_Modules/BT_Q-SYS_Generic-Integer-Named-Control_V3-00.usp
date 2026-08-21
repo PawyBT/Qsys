@@ -17,7 +17,7 @@ Memo            :
   Compiler Directives
 ***************************************************************************************************/
   #SYMBOL_NAME "BT_Q-SYS_Generic-Integer-Named-Control_V3-00"  //Entspricht File-Name
-  #CATEGORY    "46" "BT_Q-SYS_V3"  // Custom
+  #CATEGORY    "46" "X_Old"  // Custom
 
 #HELP_BEGIN
 BT_Q-SYS_Generic-Integer-Named-Control_V3-00

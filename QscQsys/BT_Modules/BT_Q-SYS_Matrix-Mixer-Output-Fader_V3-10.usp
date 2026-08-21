@@ -1,0 +1,194 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Matrix-Mixer-Output-Fader_V3-10.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   14.08.2026
+Version         :   3.10
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Matrix-Mixer-Output-Fader_V3-10"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Matrix-Mixer-Output-Fader_V3-10
+Programierer    :   pawy
+
+Versionsdokumentation:
+
+V3-10 / 14.08.2026
+-Feedback auf Prozent (0..100) umgestellt
+-Feedback-Ausgang auf GainValue vereinheitlicht
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Matrix Mixer Output Fader.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+OUTPUTS:
+-GainValue: Prozent-Feedback 0..100
+-MuteIsOn/MuteIsOff: Mute-Status
+
+INPUTS:
+-Gain: Sollwert in Prozent 0..100 (Skalierung erfolgt im Sharp-Teil)
+-GainStep: Schrittweite in Prozentpunkten
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+Digital_Input MuteOn, MuteOff, GainUp, GainDown;
+Analog_Input Gain;
+Digital_Output MuteIsOn, MuteIsOff;
+Analog_Output _skip_,_skip_, GainValue;
+
+QsysMatrixMixerOutputFader mixer;
+
+String_Parameter _skip_,_skip_,_skip_,_skip_,_skip_, CoreID[100], ComponentName[100];
+Integer_Parameter Output, GainStep, GainRepeatTime;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES GainRepeatTime
+   propValidUnits = unitTime;
+#END_PARAMETER_PROPERTIES
+
+
+
+
+
+integer currentGain;
+CMutex _volRampMutex;
+integer _volRampDirection;
+
+function GainRepeat()
+{
+	if(_volRampDirection = 0)
+	{
+		return;
+	}
+	else
+	{
+		if(_volRampDirection = 1)
+		{
+			if(currentGain <= 100 - GainStep)
+			mixer.SetGainPercent(currentGain + GainStep);
+			else if(currentGain > 100 - GainStep)
+			mixer.SetGainPercent(100);
+		}
+		else if(_volRampDirection = 2)
+		{
+			if(currentGain >= 0 + GainStep)
+			mixer.SetGainPercent(currentGain - GainStep);
+			else if(currentGain < 0 + GainStep)
+			mixer.SetGainPercent(0);
+		}
+		
+		if(_volRampDirection > 0)
+		{
+			wait(GainRepeatTime, vRepeat)
+			{
+				GainRepeat();
+			}
+		}
+	}
+	
+}
+
+Push GainUp
+{
+    _volRampMutex.WaitForMutex();
+	_volRampDirection = 1;
+	GainRepeat();
+    _volRampMutex.ReleaseMutex();
+}
+
+Release GainUp
+{
+    _volRampMutex.WaitForMutex();
+	_volRampDirection = 0;
+	CancelWait(vRepeat);
+	_volRampMutex.ReleaseMutex();
+}
+
+Push GainDown
+{
+    _volRampMutex.WaitForMutex();
+	_volRampDirection = 2;
+	GainRepeat();
+    _volRampMutex.ReleaseMutex();
+}
+
+Release GainDown
+{
+    _volRampMutex.WaitForMutex();
+	_volRampDirection = 0;
+	CancelWait(vRepeat);
+	_volRampMutex.ReleaseMutex();
+}
+
+Threadsafe Change Gain
+{
+	integer x;
+	
+	if(Gain = 0)
+	{
+		mixer.SetGainPercent(0);
+	}
+	else 
+	{
+		While(x != Gain)
+		{
+			x = Gain;
+			mixer.SetGainPercent(x);
+		}
+	}
+}
+
+Push MuteOn
+{
+	mixer.SetMute(1);
+}
+
+Push MuteOff
+{
+	mixer.SetMute(0);
+}
+
+Callback Function onMuteChange(string cName, integer value)
+{
+	if(value = 1)
+	{
+		MuteIsOff = OFF;
+		MuteIsOn = ON;
+	}
+	else
+	{
+		MuteIsOn = OFF;
+		MuteIsOff = ON;
+	}
+}
+
+callback function onVolumePercentChange(string cName, integer value)
+{
+	currentGain = value;
+	GainValue = value;
+}
+
+Function Main()
+{      
+	RegisterDelegate(mixer, newMuteChange, onMuteChange);
+	RegisterDelegate(mixer, newVolumePercentChange, onVolumePercentChange);
+	mixer.Initialize(CoreID, ComponentName, Output);            
+}

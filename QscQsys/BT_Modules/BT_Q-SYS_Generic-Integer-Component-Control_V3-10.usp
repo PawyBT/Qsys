@@ -1,0 +1,128 @@
+/**************************************************************************************************
+  SIMPL+ Module Information
+***************************************************************************************************/
+/*
+Dealer Name     :   B+T BILD+TON AG
+File Name       :   BT_Q-SYS_Generic-Integer-Component-Control_V3-10.usp
+Erzeugt         :   07.04.2026
+Letztes Update  :   14.08.2026
+Version         :   3.10
+Def. Version    :   Ja
+Programierer    :   pawy
+Spezielles      :
+Memo            :
+*/
+
+/**************************************************************************************************
+  Compiler Directives
+***************************************************************************************************/
+  #SYMBOL_NAME "BT_Q-SYS_Generic-Integer-Component-Control_V3-10"  //Entspricht File-Name
+  #CATEGORY    "46" "BT_Q-SYS_V3"  // Custom
+
+#HELP_BEGIN
+BT_Q-SYS_Generic-Integer-Component-Control_V3-10
+Programierer    :   pawy
+
+Versionsdokumentation:
+
+V3-10 / 14.08.2026
+-Feedback auf Prozent (0..100) umgestellt
+-Feedback-Ausgang auf IntegerValue vereinheitlicht
+
+V3-00 / 07.04.2026
+-uebernommen aus "Qsys Generic Integer Component Control.usp"
+-BT-Formatierung generiert, kein Legacy-BT-Modul vorhanden
+
+OUTPUTS:
+-IntegerValue: Prozent-Feedback 0..100
+
+INPUTS:
+-SetUnsignedIntegerValue: Sollwert in Prozent 0..100 (Skalierung erfolgt im Sharp-Teil)
+-SetSignedIntegerValue: bleibt unskaliert (Legacy)
+
+#HELP_END
+
+#USER_SIMPLSHARP_LIBRARY "BT_QSC_V3"
+
+#DEFINE_CONSTANT true 1
+#DEFINE_CONSTANT false 0
+
+analog_input SetUnsignedIntegerValue, SetSignedIntegerValue;
+
+analog_Output IntegerValue;
+
+string_parameter  _skip_, _skip_, CoreID[100], ComponentName[100], ComponentControlName[100];
+integer_parameter ScaleUnsigned;
+
+#BEGIN_PARAMETER_PROPERTIES CoreID
+   propValidUnits = unitString;
+   propDefaultUnit = unitString;
+   propDefaultValue = "av-dsp01";
+#END_PARAMETER_PROPERTIES
+#BEGIN_PARAMETER_PROPERTIES ScaleUnsigned
+   propValidUnits = unitDecimal;
+   propDefaultUnit = unitDecimal;
+   propDefaultValue = 0d;
+   propList = { 0d , "No" } , { 1d , "Yes" };
+#END_PARAMETER_PROPERTIES
+
+
+
+
+IntegerGenericComponentControl integerControl;
+signed_long_integer intVal;
+integer changeSemephore;
+
+threadsafe change SetUnsignedIntegerValue
+{
+    integer x;
+	
+	if(SetUnsignedIntegerValue = 0)
+	{
+        integerControl.SetUnsignedPercent(0);
+	}
+	else 
+	{
+		While(x != SetUnsignedIntegerValue)
+		{
+			x = SetUnsignedIntegerValue;
+            integerControl.SetUnsignedPercent(x);
+		}
+	}
+}
+
+change SetSignedIntegerValue
+{
+    signed_long_integer x;
+    intVal = SetSignedIntegerValue;
+
+    if(changeSemephore)
+    {
+        changeSemephore = false;
+        if(intVal = 0)
+        {
+            x = intVal;
+            integerControl.SetSignedInteger(x, 0);
+        }
+        while(x != intVal)
+        {
+            x = intVal;
+            integerControl.SetSignedInteger(x, 0);
+        }
+
+        changeSemephore = true;
+    }
+}
+
+callback function UnsignedPercentChanged(string compName, string contName, integer value)
+{
+    IntegerValue = value;
+}
+
+function Main()
+{
+    RegisterDelegate(integerControl, UnsignedPercentDataChangedCallback, UnsignedPercentChanged);
+    integerControl.Initialize(CoreID, ComponentName, ComponentControlName);
+
+    changeSemephore = true;
+}

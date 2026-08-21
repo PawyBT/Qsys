@@ -11,8 +11,8 @@
 [END]
 [BEGIN]
   ObjTp=Hd
-  Cmn1=BT_Q-SYS_Generic-Integer-Named-Control_V3-00\\Programmierer: pawy||1
-  Cmn2=/ stwu\\\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen||1
+  Cmn1=BT_Q-SYS_Generic-Integer-Named-Control_V3-00\\Programierer    :||1
+  Cmn2=||2pawy\\\\Versionsdokumentation:\\\\V3-00 / 07.04.2026\\-uebernommen||1
   Cmn3=aus "Qsys Generic Integer Named Control.usp"\\-BT-Formatierung und||1
   Cmn4=kompatible Parameter-Properties aus "BT_Q-SYS_Generic-Integer-Named-
   Cmn5=Control_V1-00.usp" uebernommen\\
@@ -60,7 +60,7 @@
   Expand2=expand_separately
   ProgramTree=Logic
   SymbolTree=46
-  UserSymTreeName=BT_Q-SYS_V3
+  UserSymTreeName=X_Old
   Hint=
   PdfHelp=
   HelpID= 
