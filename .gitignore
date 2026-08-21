@@ -16,6 +16,8 @@
 *.spz
 *.um2
 *.ush
+!QscQsys/BT_Modules/*.ush
+!QscQsys/BT_Modules_3-Series/*.ush
 *.hash
 
 # build directory
